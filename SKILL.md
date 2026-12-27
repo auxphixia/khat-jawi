@@ -1,13 +1,37 @@
 ---
 name: khat-thuluth
-description: Tulis sebarang teks Jawi atau Arab sebagai khat thuluth (SVG dan PNG emas, hitam lutsinar atau dakwat atas kertas lama), dilukis goresan demi goresan, bukan taip guna fon. Guna skill ini setiap kali pengguna minta khat, kaligrafi Jawi atau Arab, tulisan thuluth, nama, doa, zikir atau ayat dalam khat, tajuk Jawi untuk poster, sijil, backdrop, majlis atau masjid, atau minta khat sedia ada dibaiki sebab "tak nampak macam khat", huruf salah baca, titik salah tempat, hiasan terlalu banyak atau pena terlalu nipis. Use for thuluth calligraphy, Jawi or Arabic lettering and khat artwork.
+description: Tulis sebarang teks Jawi atau Arab sebagai khat dalam sembilan jenis (Thuluth, Nasakh, Riq'ah, Farisi atau nasta'liq, Diwani, Diwani Jali, Muhaqqaq, Raihani, Kufi) sebagai SVG dan PNG emas, hitam lutsinar atau dakwat atas kertas lama, dilukis goresan demi goresan, bukan taip guna fon. Guna skill ini setiap kali pengguna minta khat, kaligrafi Jawi atau Arab, mana-mana jenis khat, banding jenis khat, nama, doa, zikir atau ayat dalam khat, tajuk Jawi untuk poster, sijil, backdrop, majlis atau masjid, atau minta khat sedia ada dibaiki sebab "tak nampak macam khat", huruf salah baca, titik salah tempat, hiasan terlalu banyak atau pena terlalu nipis. Use for thuluth, naskh, ruqah, nastaliq, diwani, muhaqqaq, rayhani and kufic calligraphy, Jawi or Arabic lettering and khat artwork.
 ---
 
-# Khat thuluth
+# Khat
 
 Taip teks, skill ini pilih bentuk setiap huruf (tunggal, awal, tengah, akhir), sambung dengan goresan pena, rapatkan kanan
 ke kiri, dan letak titik serta baris dekat hurufnya sendiri. Semua huruf Arab dan huruf khas Jawi ada: چ ڠ ڤ ݢ ڽ ۏ.
-Carta penuh: `contoh/carta-huruf.png`.
+Carta penuh: `contoh/carta-huruf.png` (Thuluth) dan `contoh/carta-<jenis>.png`.
+
+## Pilih jenis khat
+
+Satu pilihan, `--gaya`, menukar bentuk huruf, pena, garis dasar, jarak dan tandanya sekali. Asalnya Thuluth. Lihat semuanya
+bersebelahan dalam `contoh/banding-semua-jenis.png`.
+
+| `--gaya` | Rupa | Sesuai untuk |
+|---|---|---|
+| `thuluth` | batang tinggi, mangkuk dalam | tajuk, sijil, backdrop |
+| `nasakh` | kecil, rata, paling mudah dibaca | teks panjang, ayat, nama |
+| `riqah` | pendek dan tebal, dua titik jadi sengkang | tulisan santai, label |
+| `farisi` | kata menurun ke kiri, batang nipis, mangkuk tebal | puisi, nama, kad |
+| `diwani` | serba melengkung, batang berbentuk S | jemputan, sijil |
+| `diwani-jali` | huruf Diwani, ruangnya penuh hiasan halus | hiasan; bukan untuk dibaca cepat |
+| `muhaqqaq` | batang tinggi lurus, mangkuk lebar dan cetek | tajuk yang tenang, ayat |
+| `raihani` | adik Muhaqqaq: pena halus, ekor panjang rata | ayat, teks sederhana |
+| `kufi` | garis dasar tebal dan lurus, kepala bulat | logo, tajuk moden, hiasan |
+
+Nama lain diterima: naskh, ruqah, nastaliq, jali, rayhani, muhaqqak, kufic. Kalau pengguna tak sebut jenis, guna Thuluth untuk
+tajuk dan Nasakh untuk teks panjang, dan sebut pilihan itu. Kalau pengguna tak pasti, tunjuk teksnya dalam semua jenis:
+
+```bash
+python3 -m khat banding "لاهد داتو" "سلامت داتڠ" -o hasil/banding.png        # tambah -g nasakh diwani untuk sebahagian sahaja
+```
 
 **Hasilnya draf yang kemas, bukan karya khattat.** Beritahu pengguna di awal: ejaan, baris dan bentuk huruf perlu disemak
 khattat atau guru Jawi sebelum cetakan rasmi.
@@ -33,9 +57,9 @@ python3 ujian/uji.py
      lafaz Allah tanpa baris diberi syaddah dan alif tegak, dan laporan menyebutnya.
 2. **Tulis.**
    ```bash
-   python3 -m khat tulis "سلامت هاري راي" -o tajuk/hari-raya.json
+   python3 -m khat tulis "سلامت هاري راي" --gaya nasakh -o tajuk/hari-raya.json
    ```
-   Pilihan: `--baris 2` untuk pecah kepada dua baris, `--hias 4` untuk empat pengisi kecil, `@fail.txt` ganti teks panjang.
+   Pilihan: `--gaya` jenis khat, `--baris 2` untuk pecah kepada dua baris, `--hias 4` untuk empat pengisi kecil, `@fail.txt` ganti teks panjang.
    Huruf yang tiada bentuk ditolak dengan namanya, dan tiada apa-apa ditulis.
 3. **Buka gambar semakan.** Ukuran tidak nampak huruf yang salah baca. Lihat besar dan kecil. Baca semula perkataan itu dari
    gambar, bukan dari ingatan, kemudian semak setiap titik dan setiap baris.
@@ -53,7 +77,7 @@ python3 ujian/uji.py
 
 ```json
 {
-  "nama": "hari-raya", "teks": "سلامت هاري راي", "status": "draf", "baris": 1, "hias": 0,
+  "nama": "hari-raya", "teks": "سلامت هاري راي", "gaya": "nasakh", "status": "draf", "baris": 1, "hias": 0,
   "laras": [
     {"suku": 3, "dx": 20, "dy": 0},
     {"suku": 0, "huruf": 1, "regang": 60},
@@ -62,13 +86,16 @@ python3 ujian/uji.py
 }
 ```
 
+- **gaya** ialah jenis khat. Tukar nilainya untuk teks yang sama dalam jenis lain; `laras` lama mungkin perlu dibuang kerana
+  jaraknya berbeza.
 - **suku** ialah kumpulan huruf yang bersambung, nombor hijau dalam gambar. `dx` tambah = ke kanan (lebih rapat), tolak = ke
   kiri (lebih renggang); suku selepasnya ikut bergerak. `dy` tolak = naik.
 - **regang** memanjangkan sambungan selepas huruf ke-`huruf` (kira dari 0) dalam suku itu. Tatwil `ـ` dalam teks buat kerja
   yang sama.
 - **tanda** ialah titik atau baris, nombor jingga. `dx` dan `dy` ialah permintaan; mesin tetap cari ruang yang tidak
   menyentuh dakwat lain.
-- `jarak_baris` jarak antara baris, asal 830. Satu titik (lebar mata pena) lebih kurang 58 unit.
+- `jarak_baris` jarak antara baris, asalnya ikut jenis khat (Thuluth 830). Satu titik (lebar mata pena) Thuluth lebih kurang 58 unit, jenis lain 34
+  hingga 58.
 - Laporan "TIADA RUANG" bermakna satu tanda tidak dilukis. Itu mesti dibaiki dengan `regang` atau `dx`, jangan dihantar.
 
 ## Bila perlu susunan tangan
@@ -80,8 +107,14 @@ yang sudah digubah khusus, setiap satu diletak dengan tangan. Cara itu lebih kay
 ## Apa yang kuat dan apa yang lemah
 
 - Kuat: perkataan dan ayat satu hingga tiga baris, dengan atau tanpa baris, Jawi dan Arab.
-- Lemah: ini thuluth sebaris yang boleh dibaca. Tiada susunan bertindih (istif), tiada pilihan bentuk hiasan untuk huruf yang
+- Setiap jenis ada huruf sendiri dalam semua bentuk sambungan, dipelajari dari contoh lama jenis itu. Kecuali: Diwani Jali memakai
+  huruf Diwani dengan ruang yang diisi, dan Raihani memakai kerangka Muhaqqaq dengan pena, batang dan ekornya sendiri. Sejarahnya
+  memang begitu, tetapi beritahu pengguna kalau dia tanya bezanya.
+- Lemah: ini khat sebaris yang boleh dibaca. Tiada susunan bertindih (istif), tiada pilihan bentuk hiasan untuk huruf yang
   sama, dan huruf yang berulang nampak sama.
+- Kufi di sini Kufi awal mushaf, dengan titik dan baris biasa ditambah supaya boleh dibaca. Kufi berbunga dan Kufi petak belum ada.
+  Khat Ijazah (Tawqi') dan Maghribi juga belum ada.
+- Diwani Jali: tanda kecil di celah huruf ialah hiasan, bukan baris bacaan. Jangan guna untuk ayat Al-Quran yang perlu dibaca tepat.
 - Bentuk yang dilukis sendiri, bukan dari lembaran 1866, disenaraikan dalam `rujukan/kaedah.md`.
 - Tiada huruf Urdu, Parsi atau bahasa lain selain yang ada dalam carta. Tanda waqaf mushaf dibuang dengan amaran.
 
@@ -93,6 +126,7 @@ Semak semuanya sebelum hantar. Cerita dan cara baiki ada dalam `rujukan/pelajara
 - Titik satu huruf tersepit dekat huruf lain, atau dua perkataan nampak bercantum.
 - Alif dan lam terlalu rapat sampai nampak satu batang.
 - Hiasan terlalu banyak: pengisi hanya untuk ruang yang memang kosong. Mula dengan sifar.
+- Jenis khat bercampur: kepala huruf satu jenis dengan ekor jenis lain. Banding dengan `contoh/carta-<jenis>.png`.
 - Pena terlalu nipis dan alif terlalu pendek: kelihatan macam fon, bukan khat.
 
 Baca `rujukan/kaedah.md` sebelum mengubah bentuk huruf atau apabila pengguna bertanya "betul ikut kaedah ka?". Cara melukis

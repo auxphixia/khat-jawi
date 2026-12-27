@@ -1,6 +1,8 @@
 # khat-thuluth
 
-Skill Claude untuk menulis teks Jawi atau Arab sebagai khat thuluth, goresan demi goresan, tanpa fon.
+Skill Claude untuk menulis teks Jawi atau Arab sebagai khat dalam sembilan jenis, goresan demi goresan, tanpa fon.
+
+![Teks yang sama dalam semua jenis khat](contoh/banding-semua-jenis.png)
 
 ![Bismillah](contoh/bismillah-emas-gelap.png)
 
@@ -15,8 +17,11 @@ python3 -m pip install -r requirements.txt
 python3 ujian/uji.py                                                   # semua lulus?
 python3 -m khat tulis "سلامت داتڠ ک نݢري سبه" -o tajuk/selamat-datang.json   # tulis dan semak
 python3 -m khat bina tajuk/selamat-datang.json -o hasil                # SVG dan PNG
+python3 -m khat tulis "لاهد داتو" --gaya kufi -o tajuk/lahad-datu.json   # jenis khat lain
+python3 -m khat banding "لاهد داتو" -o hasil/banding.png                # semua jenis dalam satu gambar
 ```
 
+`--gaya` satu daripada `thuluth` (asal), `nasakh`, `riqah`, `farisi`, `diwani`, `diwani-jali`, `muhaqqaq`, `raihani`, `kufi`.
 `--baris 2` pecah kepada dua baris. `--hias 4` tambah empat pengisi kecil.
 
 ![Selamat datang](contoh/selamat-datang-kertas-lama.png)
@@ -28,6 +33,10 @@ Semua huruf Arab, huruf khas Jawi (چ ڠ ڤ ݢ ڽ ۏ), hamzah dan kerusinya, lam
 sambungan:
 
 ![Carta huruf](contoh/carta-huruf.png)
+
+Carta jenis lain: [Nasakh](contoh/carta-nasakh.png), [Riq'ah](contoh/carta-riqah.png), [Farisi](contoh/carta-farisi.png),
+[Diwani](contoh/carta-diwani.png), [Diwani Jali](contoh/carta-diwani-jali.png), [Muhaqqaq](contoh/carta-muhaqqaq.png),
+[Raihani](contoh/carta-raihani.png), [Kufi](contoh/carta-kufi.png).
 
 ## Tajuk susunan tangan
 
@@ -46,8 +55,9 @@ Tajuk asas projek ini digubah kumpulan demi kumpulan, lebih padat dan berhias da
 | Folder | Isi |
 |---|---|
 | `SKILL.md` | panduan untuk Claude |
-| `khat/` | kod: pena, bentuk huruf, penyusun teks, tanda, semakan, eksport |
-| `data/` | goresan dari lembaran latihan 1866 |
+| `khat/` | kod: pena, bentuk huruf Thuluth, penyusun teks, tanda, semakan, eksport |
+| `khat/gaya/` | satu fail setiap jenis khat |
+| `data/` | goresan Thuluth dari lembaran latihan 1866 |
 | `tajuk/` | satu fail JSON setiap tajuk |
 | `rujukan/` | kaedah dan sumber, pelajaran, cara mengubah huruf |
 | `ujian/` | ujian ringkas |

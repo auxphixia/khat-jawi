@@ -1,5 +1,7 @@
 # Kaedah dan sumbernya
 
+Bahagian pertama tentang Thuluth. Jenis khat lain di bawah, dalam *Jenis khat lain*.
+
 Titik ialah satu tekan mata pena, jadi ukuran ikut lebar pena, bukan sentimeter. Dalam kod: `susun.TITIK`, lebih kurang
 58 unit selepas pena ditebalkan.
 
@@ -48,6 +50,33 @@ Lajur ketiga paling perlu disemak khattat. Ia mengikut bentuk thuluth yang biasa
 - Pilihan baris pada perkataan Melayu.
 - Tiada sumber Melayu dengan ukuran penuh yang dapat dibuka semasa kajian.
 
+## Jenis khat lain
+
+Tinggi alif dikira dalam titik pena jenis itu sendiri. "Diukur" bermakna diukur dengan mata pada contoh dalam `../KREDIT.md`.
+
+| Jenis | Pena: sudut dan alif | Garis dasar | Ciri yang dikekalkan |
+|---|---|---|---|
+| Nasakh | 62 darjah, 5 hingga 7.5 titik | rata, mangkuk bulat di bawahnya | mata huruf terbuka, tarwis kecil |
+| Riq'ah | tebal dan pendek | sedikit menurun ke kiri | dua titik jadi sengkang, tiga titik jadi topi, gigi sin hampir hilang |
+| Farisi | batang nipis, mangkuk tebal | setiap kata menurun ke kiri | tekanan pena berubah kuat, mim tengah penuh |
+| Diwani | batang berbentuk S | menurun ke kiri, sambungan melendut | cangkuk kecil di kepala batang, ekor panjang |
+| Diwani Jali | sama dengan Diwani | sama dengan Diwani | ruang diisi tanda ihmal dan titik halus sampai jadi jalur |
+| Muhaqqaq | 60 darjah, diukur 9 titik; satu titik lebih panjang daripada Thuluth [5] | rata | batang lurus, mangkuk cetek naik cepat di hujung, ekor ra dan waw rata dan tirus, lam-alif bergelung |
+| Raihani | 58 darjah, 8 hingga 10 titik, pena lebih halus | rata | kerangka Muhaqqaq; "Raihani ialah Muhaqqaq yang kecil" [8]; ekor mursal lebih panjang |
+| Kufi | bukan mata pena serong: garis sama tebal, alif 6.5 tebal garis | lurus dan tebal | kepala batang serong, fa dan waw cakera, kaf dan dal dua garis selari, alif tunggal berekor ke kanan |
+
+Minta khattat semak perkara ini dahulu, kerana ia pertimbangan sendiri:
+
+- Huruf khas Jawi (چ ڠ ڤ ݢ ڽ ۏ) dalam semua jenis: tiada contoh lama, jadi rangkanya ikut huruf Arab yang sama dan titiknya ikut jenis itu.
+- Nasakh, Riq'ah, Farisi dan Diwani: bentuk huruf yang tiada dalam contoh diterbitkan daripada huruf serumpun.
+- Muhaqqaq: lam hujung diberi mangkuk; dalam helaian ascs.284 ada lam yang berekor rata sahaja. Kaf, ta (ط) dan ha tunggal tiada dalam
+  petikan yang dilihat.
+- Raihani: tiada helaian Raihani yang diukur terus. Pena, tinggi batang dan ekornya dipilih supaya ikut keterangan [8] dan catatan tentang
+  ekor mursal yang panjang dan rata [9].
+- Kufi: titik huruf bulat dan baris biasa ditambah; mata huruf dibesarkan; hujung kaki nun, sin, qaf dan lam dinaikkan sedikit; mim hujung,
+  ain tengah, sad dan ta (ط) lukisan sendiri.
+- Diwani Jali: letak hiasan dibuat mesin. Khattat biasanya memilih setiap satu dan membentuk jalur itu seperti perahu.
+
 ## Sumber
 
 1. Mehmed Şevki Efendi, album latihan bertitik, 1863-64, koleksi Muzium Sakıp Sabancı, dilihat dalam talian 26 Dis 2026.
@@ -57,5 +86,7 @@ Lajur ketiga paling perlu disemak khattat. Ia mengikut bentuk thuluth yang biasa
 5. Artikel PMC7255603, dibaca 26 Dis 2026.
 6. Unicode Standard, bahagian Arabic, tentang U+06BD, dipetik dalam dokumen L2/09-146.
 7. Teks Al-Fatihah 1:1 dan Al-Ikhlas untuk contoh: islamicity.org/QuranPlus, dibuka 27 Dis 2026. Tanda waqaf tidak termasuk.
+8. TDV İslâm Ansiklopedisi, "Aklâm-ı Sitte": https://islamansiklopedisi.org.tr/aklam-i-sitte (dibuka 27 Dis 2026)
+9. National Library of Medicine, analisis tulisan manuskrip Islam: https://www.nlm.nih.gov/hmd/arabic/script_analysis.html (dibuka 27 Dis 2026)
 
 Bentuk goresan pula dipadankan dengan lembaran lain daripada penulis yang sama, bertarikh 1866. Lihat `../KREDIT.md`.

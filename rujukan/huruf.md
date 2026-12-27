@@ -1,6 +1,7 @@
 # Bentuk huruf: cara ia disimpan, diubah dan ditambah
 
-Semua bentuk untuk teks automatik ada dalam `khat/bentuk.py`. Lihat semuanya: `python3 -m khat carta -o hasil/carta.png`.
+Bentuk Thuluth ada dalam `khat/bentuk.py`; jenis lain dalam `khat/gaya/<jenis>.py`. Lihat semuanya:
+`python3 -m khat carta --gaya nasakh -o hasil/carta.png`.
 
 ## Empat bentuk
 
@@ -35,6 +36,22 @@ Turutan kerja:
 3. Uji dalam perkataan sebenar: selepas gigi, selepas lam, sebelum jim, sebelum alif, di hujung.
 4. Lihat kecil dan tanpa titik. Kalau boleh terbaca huruf lain, bentuknya belum betul.
 5. Jalankan `ujian/uji.py`, dan catat dalam `kaedah.md` sama ada bentuk itu dari sumber atau lukisan sendiri.
+
+## Jenis khat dan cara menambahnya
+
+`khat/gaya/__init__.py` menyimpan senarai `DAFTAR` dan kelas asas `Gaya`: bentuk huruf (`RANGKA`), jarak (`RAPAT`, `KATA`, `TEGAK`),
+huruf yang ekornya boleh masuk ke bawah jirannya (`EKOR`), julat tinggi alif (`ALIF`), dan cara melukis titik serta baris (`rupa`).
+
+Jenis yang ditulis dengan pena rata (Nasakh, Riq'ah, Farisi, Diwani, Muhaqqaq, Raihani) memakai `khat/gaya/mata.py`:
+
+- `Pena(lebar, sudut, tebal, skala)`; `P.g((x, y), (x, y, tekan), '/', ...)` satu tarikan melalui titik itu. `tekan` 1 = seluruh mata pena,
+  .3 = hujung tirus; `'/'` = bucu. Mata pena tetap sudutnya, jadi tebal nipis datang sendiri dan dua huruf bertemu tanpa tampalan.
+- Sambungan kanan di (0, 0). `keluar` boleh lebih rendah daripada itu: begitulah kata Farisi dan Diwani menurun.
+
+Kufi memakai `pita(tepi_atas, tepi_bawah)` dan `isi(..., pusat, r)` dalam `khat/gaya/kufi.py`, kerana garisnya tidak datang dari mata pena serong.
+
+Jenis baharu: salin fail jenis yang paling hampir, lukis setiap huruf dari contoh lama, daftar dalam `DAFTAR`, kemudian
+`python3 ujian/uji.py <jenis>`. Jangan condongkan atau kecilkan huruf jenis lain; hasilnya tetap nampak jenis asal.
 
 ## Cara susunan berjalan (`khat/teks.py`)
 
