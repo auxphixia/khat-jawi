@@ -1,6 +1,6 @@
 # Pelajaran daripada teguran
 
-Setiap satu datang daripada teguran sebenar semasa tajuk asas dibina.
+Masalah yang timbul semasa tajuk asas dibina, dan cara ia dibaiki.
 
 | Teguran | Punca | Cara baiki | Di mana |
 |---|---|---|---|
@@ -37,5 +37,5 @@ boleh dilangkau.
 
 ## Beritahu pengguna dengan jujur
 
-Pengguna pernah bertanya sama ada hasilnya 100 peratus. Jawapan yang betul: belum. Mesin boleh mengukur jarak, tinggi alif dan
+Kalau pengguna bertanya sama ada hasilnya 100 peratus betul, jawab: belum. Mesin boleh mengukur jarak, tinggi alif dan
 liputan dakwat, tetapi hanya khattat boleh mengesahkan bentuk huruf, dan guru Jawi mengesahkan ejaan serta baris.

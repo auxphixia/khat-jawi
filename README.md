@@ -10,7 +10,22 @@ Untuk ayat Al-Quran guna Nasakh, Thuluth, Muhaqqaq atau Raihani sahaja, dan mint
 
 > **Draf, bukan karya khattat.** Ejaan, baris dan bentuk huruf perlu disemak khattat atau guru Jawi sebelum cetakan rasmi.
 
-## Cuba
+## Pasang dalam Claude
+
+Yang diperlukan cuma `khat-jawi.zip`. Jangan buka atau zip semula fail itu.
+
+**Aplikasi Claude (web atau komputer):**
+
+1. Pastikan Claude dibenarkan menjalankan kod dan membuat fail: **Settings > Capabilities**.
+2. Buka **Plugins** di bar sisi (claude.ai/plugins), tekan **Add**, kemudian **Upload plugin**, dan pilih `khat-jawi.zip`.
+   Kalau bar sisi masih menunjukkan **Customize**: **Skills > + > Create skill > Upload a skill**.
+3. Pastikan skill `khat-jawi` dihidupkan, kemudian minta dalam chat baharu, contohnya "tulis nama Aminah dalam khat nasakh".
+
+**Claude Code:** buka zip di dalam `~/.claude/skills/`, supaya fail panduannya berada di `~/.claude/skills/khat-jawi/SKILL.md`.
+
+Kali pertama, Claude mungkin perlu memasang pakej dalam `requirements.txt`.
+
+## Cuba tanpa Claude
 
 Perlu Python 3.10 ke atas.
 
@@ -48,11 +63,6 @@ Tajuk asas projek ini digubah kumpulan demi kumpulan, lebih padat dan berhias da
 ([caranya](rujukan/susunan-tangan.md)):
 
 ![Majlis Tilawah Al-Quran Peringkat Daerah Lahad Datu](contoh/majlis-tilawah-lahad-datu-emas-gelap.png)
-
-## Guna dalam Claude
-
-- **Claude Code:** klon repo ini ke `~/.claude/skills/khat-jawi`, kemudian minta khat seperti biasa.
-- **Aplikasi Claude:** simpan pakej `.skill` atau zip folder ini sebagai skill.
 
 ## Isi
 
