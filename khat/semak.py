@@ -34,7 +34,7 @@ def ukur(t):
     R.append(f'Liputan dakwat: {100 * U.area / ((b[2] - b[0]) * (b[3] - b[1])):.1f}% (contoh khat sebaris penuh harakat dan pengisi yang diukur: 23 hingga 24%; teks tanpa harakat memang lebih rendah)')
     kira = {k: sum(KELAS_BAGI[j] == k for _, j, _ in t.tanda) for k in WARNA}
     R.append('Tanda: ' + ', '.join(f'{v} {k}' for k, v in kira.items()))
-    if kira['pengisi'] > max(2, len(H)):
+    if kira['pengisi'] > max(2, len(H)) and not (hasattr(t, 'gaya') and t.gaya.PENUH):
         X.append(f"pengisi terlalu banyak: {kira['pengisi']} untuk {len(H)} kumpulan huruf")
     for i, j, g in t.tanda:
         if i is not None and KELAS_BAGI[j] == 'titik':

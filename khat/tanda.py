@@ -13,7 +13,7 @@ KELAS = {
     'titik': ('titik1', 'titik2', 'titik2v', 'titik3', 'titik3b', 'hamzah'),   # wajib: menentukan huruf
     'baris': ('fatha', 'kasra', 'sukun', 'dammah', 'tegak', 'syaddah', 'maddah', 'fathatan', 'kasratan', 'dammatan', 'wasla', 'tegakbawah', 'waukecil', 'yakecil', 'mimkecil'),   # bacaan
     'ihmal': ('mim', 'sin', 'ra', 'ha', 'kaf'),                  # duduk dekat hurufnya sendiri
-    'pengisi': ('v', 'tirnak', 'tirnakb'),                       # hiasan: sikit sahaja
+    'pengisi': ('v', 'tirnak', 'tirnakb', 'halus', 'titikhalus'),                       # hiasan: sikit sahaja
 }
 KELAS_BAGI = {j: k for k, js in KELAS.items() for j in js}
 

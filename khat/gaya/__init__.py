@@ -6,6 +6,8 @@ DAFTAR = {      # nama: (modul, keterangan)
     'nasakh': ('nasakh', 'Nasakh: kecil, jelas, untuk teks dan bacaan'),
     'riqah': ('riqah', "Riq'ah: pendek, tebal, tulisan harian"),
     'farisi': ('farisi', "Farisi (nasta'liq): kata menurun, batang nipis, mangkuk tebal"),
+    'diwani': ('diwani', 'Diwani: serba melengkung, batang berbentuk S, ekor panjang'),
+    'diwani-jali': ('diwani', 'Diwani Jali: huruf Diwani dengan ruang dipenuhi hiasan halus'),
 }
 SAMA = {'naskh': 'nasakh', 'naskhi': 'nasakh', 'ruqah': 'riqah', "riq'ah": 'riqah', 'tsuluts': 'thuluth', 'thulus': 'thuluth',
         'nastaliq': 'farisi', "nasta'liq": 'farisi', 'taliq': 'farisi', "ta'liq": 'farisi', 'jali': 'diwani-jali', 'jali-diwani': 'diwani-jali',
@@ -27,6 +29,7 @@ class Gaya:
     BESAR = 1.                          # pembesaran dalam carta dan gambar banding
     ALIF = (7, 9.2)                     # tinggi alif dalam titik, untuk semakan
     TITIK = 58                          # satu titik dalam unit
+    PENUH = False                       # ruang kosong dipenuhi hiasan halus oleh penuh()
     JAUH = 150                          # titik boleh diturunkan atau dinaikkan sejauh ini mencari ruang
     GARIS = {'L': 104, 'w': 14}         # panjang dan tebal fathah dan kasrah
 

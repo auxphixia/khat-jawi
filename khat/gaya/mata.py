@@ -114,7 +114,7 @@ class GayaPena(Gaya):
 
     TITIK_K = .86
 
-    def rupa(s, jenis, k=1., v=0, L=104, w=14, **_):
+    def rupa(s, jenis, k=1., v=0, L=104, w=14, tekan=1., **_):
         W = s.pena.lebar * s.TITIK_K
         dx, dy = s.RUANG_TITIK[0] * W / 2, s.RUANG_TITIK[1] * W / 2
         if jenis == 'titik1':
@@ -127,7 +127,7 @@ class GayaPena(Gaya):
             t = 1 if jenis == 'titik3' else -1
             h = W * .56 * k * t
             return unary_union([s.titik(dx * k, h - dy * k, k), s.titik(-dx * k, h + dy * k, k), s.titik(0, -h, k)])
-        kecil = Pena(s.pena.lebar * s.TANDA_K, s.pena.sudut, 5, 1)
+        kecil = Pena(s.pena.lebar * s.TANDA_K * tekan, s.pena.sudut, 5 if tekan == 1 else 4, 1)
         g = s.tanda_kecil(jenis, kecil, L)
         if g is None:
             g = [kecil.sapu(q.sc(s.TANDA_BESAR)) for q in _pusat(jenis, k)]

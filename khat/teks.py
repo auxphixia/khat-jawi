@@ -481,6 +481,8 @@ class Khat:
             bil_tanda += len(hasil) + len(gagal)
             hs = hias(semua, hasil, math.ceil(int(hias_baki) * len(semua) / max(1, len(s.suku) - sum(map(len, [s.glif])))), s.gaya) if hias_baki else []
             hias_baki -= len(hs)
+            if s.gaya.PENUH:
+                hs = hs + s.gaya.penuh(semua, hasil + hs)
             x = [q.poli.bounds for G in semua for q in G]
             if nb > 1:
                 tengah = -(min(b[0] for b in x) + max(b[2] for b in x)) / 2
