@@ -8,6 +8,8 @@ DAFTAR = {      # nama: (modul, keterangan)
     'farisi': ('farisi', "Farisi (nasta'liq): kata menurun, batang nipis, mangkuk tebal"),
     'diwani': ('diwani', 'Diwani: serba melengkung, batang berbentuk S, ekor panjang'),
     'diwani-jali': ('diwani', 'Diwani Jali: huruf Diwani dengan ruang dipenuhi hiasan halus'),
+    'muhaqqaq': ('muhaqqaq', 'Muhaqqaq: batang tinggi dan lurus, mangkuk lebar dan cetek, ekor rata'),
+    'raihani': ('muhaqqaq', 'Raihani: adik Muhaqqaq yang kecil, pena halus, ekor panjang dan rata'),
 }
 SAMA = {'naskh': 'nasakh', 'naskhi': 'nasakh', 'ruqah': 'riqah', "riq'ah": 'riqah', 'tsuluts': 'thuluth', 'thulus': 'thuluth',
         'nastaliq': 'farisi', "nasta'liq": 'farisi', 'taliq': 'farisi', "ta'liq": 'farisi', 'jali': 'diwani-jali', 'jali-diwani': 'diwani-jali',
