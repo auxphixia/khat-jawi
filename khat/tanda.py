@@ -59,6 +59,24 @@ SKALA = {'titik1': 1.14, 'titik2': 1.14, 'titik3': 1.14, 'sukun': 1.42, 'dammah'
          'sin': 1.2, 'mim': 1.35, 'ra': 1.25, 'tegak': 1.7, 'tegakbawah': 1.7, 'titik3b': 1.14, 'wasla': 1.1, 'waukecil': 1.2, 'yakecil': 1.2, 'mimkecil': 1.35}
 
 
+def garis_tengah(jenis, k=1.):
+    """tarikan satu tanda kecil sebelum dipenakan"""
+    if jenis == 'wasla':
+        return [s.sc(k) for s in [N([(34, 8, 3), (22, -14, 12), (4, -14, 13), (-2, 4, 13), (14, 14, 13), (30, 6, 9)], n=60), N([(4, 14, 12), (-22, 16, 14), (-44, 4, 4)], n=40)]]
+    if jenis == 'tegakbawah':
+        return _tegak(0, 0, k)
+    if jenis == 'waukecil':
+        return [N([(14, -6, 6), (-2, -4, 8), (-8, -18, 8), (4, -28, 10), (15, -16, 10), (14, 4, 10), (-4, 24, 9), (-30, 34, 3)], n=70).sc(k)]
+    if jenis == 'yakecil':
+        return [N([(24, -26, 3), (18, -10, 11), (-2, -4, 11), (10, 8, 9), (6, 22, 11), (-22, 24, 9), (-34, 8, 3)], n=70).sc(k)]
+    if jenis == 'mimkecil':
+        return _mim(0, 0, k)
+    if jenis == 'tirnakb':
+        return _tirnak(0, 0, k, -1)
+    return {'sukun': _sukun, 'dammah': _dammah, 'tegak': _tegak, 'tirnak': _tirnak, 'ra': _ra, 'ha': _ha, 'v': _tirfil,
+             'sin': _sin, 'mim': _mim, 'kaf': _kaf}[jenis](0, 0, k)
+
+
 def rupa(jenis, k=1., v=0, L=215, w=14):
     """bentuk satu tanda di sekitar (0, 0)"""
     if jenis not in KELAS_BAGI:
@@ -89,21 +107,8 @@ def rupa(jenis, k=1., v=0, L=215, w=14):
         q = [s.sc(k) for s in _syaddah()]
     elif jenis == 'maddah':
         q = [s.sc(k) for s in _gelombang()]
-    elif jenis == 'wasla':
-        q = [s.sc(k) for s in [N([(34, 8, 3), (22, -14, 12), (4, -14, 13), (-2, 4, 13), (14, 14, 13), (30, 6, 9)], n=60), N([(4, 14, 12), (-22, 16, 14), (-44, 4, 4)], n=40)]]
-    elif jenis == 'tegakbawah':
-        q = _tegak(0, 0, k)
-    elif jenis == 'waukecil':
-        q = [N([(14, -6, 6), (-2, -4, 8), (-8, -18, 8), (4, -28, 10), (15, -16, 10), (14, 4, 10), (-4, 24, 9), (-30, 34, 3)], n=70).sc(k)]
-    elif jenis == 'yakecil':
-        q = [N([(24, -26, 3), (18, -10, 11), (-2, -4, 11), (10, 8, 9), (6, 22, 11), (-22, 24, 9), (-34, 8, 3)], n=70).sc(k)]
-    elif jenis == 'mimkecil':
-        q = _mim(0, 0, k)
-    elif jenis == 'tirnakb':
-        q = _tirnak(0, 0, k, -1)
     else:
-        q = {'sukun': _sukun, 'dammah': _dammah, 'tegak': _tegak, 'tirnak': _tirnak, 'ra': _ra, 'ha': _ha, 'v': _tirfil,
-             'sin': _sin, 'mim': _mim, 'kaf': _kaf}[jenis](0, 0, k)
+        q = garis_tengah(jenis, k)
     ringan = {'v': .7, 'tirnak': .8, 'dammah': .9}.get(jenis, 1.)
     return shape([s.w(ringan) for s in q], 1.0, add=3., close=.8, sig=3.)
 

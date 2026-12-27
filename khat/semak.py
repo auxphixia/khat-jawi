@@ -6,6 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 from shapely.ops import unary_union
 
 from .eksport import Kanvas
+from .gaya import ambil
 from .susun import TITIK
 from .tanda import KELAS_BAGI
 
@@ -23,10 +24,11 @@ def ukur(t):
         X += [f'huruf bersentuh atau hampir bersentuh: kumpulan {a} dan {b} ({s} unit)' for s, a, b in d if s < 4]
     for i, (n, g) in enumerate(t.huruf):
         if n == 'alif':
-            h = (g.bounds[3] - g.bounds[1]) / TITIK
+            gy = getattr(t, 'gaya', None) or ambil()
+            h = (g.bounds[3] - g.bounds[1]) / gy.TITIK
             R.append(f'Alif (kumpulan {i}): {h:.1f} titik')
-            if not 7 <= h <= 9.2:
-                X.append(f'alif kumpulan {i} tingginya {h:.1f} titik; sumber thuluth beri 7 hingga 9')
+            if not gy.ALIF[0] <= h <= gy.ALIF[1]:
+                X.append(f'alif kumpulan {i} tingginya {h:.1f} titik; untuk {gy.nama} sepatutnya {gy.ALIF[0]:.0f} hingga {gy.ALIF[1]:.0f}')
     U = unary_union(t.bentuk)
     b = U.bounds
     R.append(f'Liputan dakwat: {100 * U.area / ((b[2] - b[0]) * (b[3] - b[1])):.1f}% (contoh khat sebaris penuh harakat dan pengisi yang diukur: 23 hingga 24%; teks tanpa harakat memang lebih rendah)')

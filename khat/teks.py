@@ -12,9 +12,9 @@ from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
 from . import bentuk as B
-from .pena import mv, shape
-from .susun import PEN
-from .tanda import KELAS_BAGI, rupa
+from .gaya import ambil
+from .pena import mv
+from .tanda import KELAS_BAGI
 
 # huruf: (rangka, titik, sisi titik)
 _a, _b = 'atas', 'bawah'
@@ -41,12 +41,6 @@ BARIS = {'\u064b': ('fathatan', _a), '\u064c': ('dammatan', _a), '\u064d': ('kas
          '\u06e2': ('mimkecil', _a), '\u06ed': ('mimkecil', _b), '\u08f0': ('fathatan', _a), '\u08f1': ('dammatan', _a), '\u08f2': ('kasratan', _b)}
 BUANG = '\u06d6\u06d7\u06d8\u06d9\u06da\u06db\u06dc\u06dd\u06de\u06df\u06e0\u06e9\u06ea\u06eb\u06ec'     # tanda waqaf dan tanda baca mushaf: bukan huruf
 AWAL_TENGAH = {'ى': None, 'ی': ('titik2', _b), 'ڽ': ('titik3b', _b)}      # titik lain di awal dan tengah
-MENEGAK = {'alif', 'lam', 'kaf', 'to', 'la', 'kehe'}
-EKOR = {'ra': 175, 'wau': 175, 'mim': 210, 'nun': 60, 'sin': 60, 'sad': 60, 'qaf': 60, 'ya': 55, 'lam': 45, 'ba': 45, 'fa': 45, 'kaf': 45, 'kehe': 45, 'dal': 25}
-KEPALA = {'kaf': 150, 'kehe': 150, 'jim': 20}
-
-RAPAT, KATA, TEGAK = 13, 96, 62        # jarak antara suku dalam satu kata, antara kata, dan antara batang tegak (kira-kira satu titik)
-TINGGI = -470
 
 
 class Huruf:
@@ -155,20 +149,21 @@ def _allah(suku):
 class Glif:
     """satu huruf yang sudah dilukis"""
 
-    def __init__(s, h, g, tx, suku, n, dalam=None):
+    def __init__(s, gy, h, g, tx, suku, n, dalam=None):
         s.h, s.g, s.tx, s.suku, s.n, s.dalam = h, g, tx, suku, n, dalam
-        s.poli = shape(g, PEN) if g else None
+        s.poli = gy.siap(g) if g else None
 
 
-def bina_suku(suku, no, regang):
+def bina_suku(suku, no, regang, gy=None):
     """lukis satu suku; garis dasar huruf terakhir di y = 0. regang[(no, i)] = tambahan sambungan selepas huruf i"""
+    gy = gy or ambil()
     if isinstance(suku, tuple):
         jenis, t = suku
         G, x = [], 0
         for i, c in enumerate(reversed(t)):         # angka dibaca kiri ke kanan
-            b = (B.ANGKA if jenis == 'angka' else B.BACA)[c]()
+            b = (gy.ANGKA if jenis == 'angka' else gy.BACA)[c]()
             g = mv(b.g, x, 0)
-            G.append(Glif(None, g, x + (b.tx or 0), no, i))
+            G.append(Glif(gy, None, g, x + (b.tx or 0), no, i))
             x = min(q.poli.bounds[0] for q in G) - 26
         return G
     # aras: huruf sebelum jim duduk lebih tinggi
@@ -179,43 +174,43 @@ def bina_suku(suku, no, regang):
         if suku[i].rangka == 'jim' and suku[i].sebelum:
             a = suku[i - 1]
             t = a.titik()
-            bawah = (t and t[1] == _b) or any(BARIS[c][1] == _b for c in a.tanda)
-            lebih[i] = 62 if bawah else 0
-            b = B.RANGKA['jim'][suku[i].bentuk](lebih[i])
+            bawah = (t and t[1] == _b) or any(BARIS[c][1] == _b for c in a.tanda) or a.rangka in gy.BAWAH and a.sebelum
+            lebih[i] = gy.LEBIH if bawah else 0
+            b = gy.RANGKA['jim'][suku[i].bentuk](lebih[i])
             turun += b.keluar[1] if b.keluar else b.dasar
     G, x, y = [], 0., 0.
     ada = []
     sambungan = []
     for i, h in enumerate(suku):
-        f = B.RANGKA[h.rangka][h.bentuk]
-        B.PUNCAK = min(TINGGI + aras[i], -250)
+        f = gy.RANGKA[h.rangka][h.bentuk]
+        gy.puncak(aras[i])
         if i == len(suku) - 2 and _allah(suku):
-            B.PUNCAK = min(TINGGI * .82 + aras[i], -250)
+            gy.puncak(aras[i], .82)
         b = f(lebih[i]) if i in lebih else f()
-        B.PUNCAK = TINGGI
+        gy.puncak(0)
         beri = regang.get((no, i - 1), 0) + (suku[i - 1].tatwil * 70 if i else 0)
         tambah = 0
         while True:
             g = mv(b.g, x - beri - tambah, y)
             if i < 2:
                 break
-            p = shape(g, PEN)
+            p = gy.siap(g)
             lama = unary_union(ada[:-1])
             if p.distance(lama) > 9 or tambah > 330 or h.rangka == 'jim' and tambah > 60:
                 break
             tambah += 15
-        if i and {'kaf', 'kehe'} & {h.rangka, suku[i - 1].rangka} and {h.rangka, suku[i - 1].rangka} & (MENEGAK - {'to'}):
+        if i and {'kaf', 'kehe'} & {h.rangka, suku[i - 1].rangka} and {h.rangka, suku[i - 1].rangka} & (gy.MENEGAK - {'to'}):
             # lengan kaf dan batang tegak di sebelahnya jangan bertembung
-            p, dekat = shape(g, PEN).intersection(box(-1e6, -1e4, 1e6, y - 90)), ada[-1].intersection(box(-1e6, -1e4, 1e6, y - 90))
+            p, dekat = gy.siap(g).intersection(box(-1e6, -1e4, 1e6, y - 90)), ada[-1].intersection(box(-1e6, -1e4, 1e6, y - 90))
             t0 = tambah
             while tambah < 330 and af.translate(p, t0 - tambah, 0).distance(dekat) < 14:
                 tambah += 8
             g = mv(b.g, x - beri - tambah, y)
         if beri + tambah:
             L = beri + tambah
-            g = g + [B.chain(B.J(x, y), B.N([(x - L * t, y + 9 * math.sin(math.pi * t) * min(1, L / 90), 31) for t in (.25, .5, .75)]), B.J(x - L, y), r=10)] if L > 24 else g + [B.J(x, y), B.J(x - L, y)] if L < 14 else g + [B.chain(B.J(x, y), B.J(x - L, y), r=6)]
+            g = g + gy.sambung(x, y, L)
             x -= L
-        G.append(Glif(h, g, x + (b.tx if b.tx is not None else 0), no, i, b.dalam and (x + b.dalam[0], y + b.dalam[1])))
+        G.append(Glif(gy, h, g, x + (b.tx if b.tx is not None else 0), no, i, b.dalam and (x + b.dalam[0], y + b.dalam[1])))
         ada.append(G[-1].poli)
         if b.keluar:
             x += b.keluar[0]
@@ -237,22 +232,23 @@ def _pindah(G, dx, dy=0):
         q.dalam = q.dalam and (q.dalam[0] + dx, q.dalam[1] + dy)
 
 
-def susun_baris(kata, regang, geser, no0=0):
+def susun_baris(kata, regang, geser, no0=0, gy=None):
     """rapatkan suku kanan ke kiri"""
+    gy = gy or ambil()
     semua, no = [], no0
     for w, k in enumerate(kata):
         for s, suku in enumerate(k):
-            G = bina_suku(suku, no, regang)
+            G = bina_suku(suku, no, regang, gy)
             dx, dy = geser.get(no, (0, 0))
             baharu = unary_union([q.poli for q in G]).simplify(1.2)
             if semua:
-                gap = KATA if s == 0 else RAPAT + 9 * (isinstance(suku, list) and suku[0].rangka == 'jim')
+                gap = gy.KATA if s == 0 else gy.RAPAT + 9 * (isinstance(suku, list) and suku[0].rangka == 'jim')
                 lama = unary_union([q.poli for p in semua[-5:] for q in p]).simplify(1.2)
                 akhir = semua[-1]
                 a, b = akhir[-1].h, G[0].h
                 L = min(q.poli.bounds[0] for q in akhir)
-                boleh = (EKOR.get(a.rangka, 10) if a else 0) + (KEPALA.get(b.rangka, 0) if b and (b.selepas or b.rangka == 'jim') else 0)
-                if s and a and b and a.rangka == 'ra' and not a.sebelum and b.rangka in MENEGAK:
+                boleh = (gy.EKOR.get(a.rangka, 10) if a else 0) + (gy.KEPALA.get(b.rangka, 0) if b and (b.selepas or b.rangka == 'jim') else 0)
+                if s and a and b and a.rangka == 'ra' and not a.sebelum and b.rangka in gy.MENEGAK:
                     gap += 20                       # kepala ra jangan melekat pada batang huruf seterusnya
                 if s == 0:
                     boleh = boleh * .55 - 24
@@ -261,8 +257,8 @@ def susun_baris(kata, regang, geser, no0=0):
                 if b is None or a is None:
                     boleh = -85 if a is None and b is None and s == 0 else -26 if s == 0 else -10
                 x = L + boleh - baharu.bounds[2]
-                atas_l, atas_b = lama.intersection(box(-1e6, -1e4, 1e6, -230)), baharu.intersection(box(-1e6, -1e4, 1e6, -230))
-                while af.translate(baharu, x, 0).distance(lama) < gap or s and af.translate(atas_b, x, 0).distance(atas_l) < TEGAK:
+                atas_l, atas_b = lama.intersection(box(-1e6, -1e4, 1e6, gy.ATAS)), baharu.intersection(box(-1e6, -1e4, 1e6, gy.ATAS))
+                while af.translate(baharu, x, 0).distance(lama) < gap or s and af.translate(atas_b, x, 0).distance(atas_l) < gy.TEGAK:
                     x -= 5
             else:
                 x = -baharu.bounds[2]
@@ -319,7 +315,8 @@ def _puncak_di(p, x, atas, lebar=34):
     return q.bounds[1] if atas else q.bounds[3]
 
 
-def letak_tanda(semua, geser, akhir=False, no0=0):
+def letak_tanda(semua, geser, akhir=False, no0=0, gy=None):
+    gy = gy or ambil()
     glif = [q for G in semua for q in G]
     L = Letak(glif)
     hasil, gagal, no, syaddah = [], [], no0, {}
@@ -327,7 +324,7 @@ def letak_tanda(semua, geser, akhir=False, no0=0):
 
     def letak(i, jenis, sisi, k=1., opsyen=None):
         nonlocal no
-        q, g = glif[i], rupa(jenis, k=k, **(opsyen or {}))
+        q, g = glif[i], gy.rupa(jenis, k=k, **(opsyen or {}))
         n = no
         no += 1
         atas = sisi == _a
@@ -344,8 +341,8 @@ def letak_tanda(semua, geser, akhir=False, no0=0):
             tepi = _puncak_di(badan[i], x, atas)
         ruang = 16 if titik else 13
         y = tepi - ruang - t if atas else tepi + ruang + t
-        dx, dy = np.arange(-72, 73, 8), np.arange(-60, 150, 8)
-        if atas and r in MENEGAK and not (jenis in ('hamzah', 'maddah', 'wasla') and r in ('alif', 'la')):
+        dx, dy = np.arange(-72, 73, 8), np.arange(-60, gy.JAUH if titik and not akhir else 150, 8)
+        if atas and r in gy.MENEGAK and not (jenis in ('hamzah', 'maddah', 'wasla') and r in ('alif', 'la')):
             # huruf tegak: tanda duduk di sisi batang, bukan melepasi baris
             top = badan[i].bounds[1]
             cx = badan[i].intersection(box(-1e6, top - 1, 1e6, top + 150)).centroid.x
@@ -406,11 +403,11 @@ def letak_tanda(semua, geser, akhir=False, no0=0):
             jenis, sisi = BARIS[c]
             if c == '\u0650' and '\u0651' in tnd:
                 sisi = _b
-            letak(i, jenis, sisi, opsyen={'L': 104, 'w': 14} if jenis in ('fatha', 'kasra', 'fathatan', 'kasratan') else None)
+            letak(i, jenis, sisi, opsyen=gy.GARIS if jenis in ('fatha', 'kasra', 'fathatan', 'kasratan') else None)
     return hasil, gagal
 
 
-def hias(semua, tanda, banyak):
+def hias(semua, tanda, banyak, gy):
     """pengisi kecil di ruang kosong terbesar sahaja"""
     ink = [q.poli for G in semua for q in G] + [t[2] for t in tanda]
     U = unary_union([q.poli for G in semua for q in G]).bounds
@@ -431,7 +428,7 @@ def hias(semua, tanda, banyak):
             r.append((('tirnak', 'v')[n % 2], x, y))
     out = []
     for j, x, y in r:
-        g = rupa(j, k=1.15)
+        g = gy.rupa(j, k=1.15)
         b = g.bounds
         q = af.translate(g, x - (b[0] + b[2]) / 2, y - (b[1] + b[3]) / 2)
         if min(q.distance(i) for i in ink) > 12:
@@ -449,6 +446,7 @@ class Khat:
 
     def __init__(s, d):
         s.data, s.nama = d, d.get('nama', 'khat')
+        s.gaya = ambil(d.get('gaya'))
         kata, s.amaran = baca(d['teks'])
         regang = {(x['suku'], x['huruf']): x['regang'] for x in d.get('laras', []) if 'regang' in x}
         geser = {x['suku']: (x.get('dx', 0), x.get('dy', 0)) for x in d.get('laras', []) if 'suku' in x and 'regang' not in x}
@@ -466,8 +464,8 @@ class Khat:
         for bahagian in _bahagi(kata, nb):
             asal, no0 = dict(regang), sum(len(G) > 0 for G in s.glif)
             for pusing in range(7):
-                semua = susun_baris(bahagian, regang, geser, no0)
-                hasil, gagal = letak_tanda(semua, geser, pusing == 6, bil_tanda)
+                semua = susun_baris(bahagian, regang, geser, no0, s.gaya)
+                hasil, gagal = letak_tanda(semua, geser, pusing == 6, bil_tanda, s.gaya)
                 if not gagal or pusing == 6:
                     break
                 for q, jenis, _ in gagal:           # beri ruang: panjangkan sambungan atau jauhkan suku
@@ -481,7 +479,7 @@ class Khat:
             for q, jenis, n in gagal:
                 s.amaran.append(f'TIADA RUANG: tanda {n} {jenis} pada {q.h.c} dalam suku {q.suku} ({s.suku[q.suku]})')
             bil_tanda += len(hasil) + len(gagal)
-            hs = hias(semua, hasil, math.ceil(int(hias_baki) * len(semua) / max(1, len(s.suku) - sum(map(len, [s.glif]))))) if hias_baki else []
+            hs = hias(semua, hasil, math.ceil(int(hias_baki) * len(semua) / max(1, len(s.suku) - sum(map(len, [s.glif])))), s.gaya) if hias_baki else []
             hias_baki -= len(hs)
             x = [q.poli.bounds for G in semua for q in G]
             if nb > 1:
@@ -494,7 +492,7 @@ class Khat:
             i0 = sum(len(G) for G in s.glif)
             s.letak += [(a, b, g, None if e is None else e + i0) for a, b, g, e in geser_t(hasil + hs)]
             s.glif += semua
-            y0 += d.get('jarak_baris', 830)
+            y0 += d.get('jarak_baris', s.gaya.BARIS)
 
     @property
     def rata(s):
@@ -508,7 +506,7 @@ class Khat:
     @property
     def huruf(s):
         """setiap suku sebagai satu bentuk"""
-        return [(n, shape([t for q in G for t in q.g], PEN)) for n, G in zip(s.suku, s.glif)]
+        return [(n, s.gaya.siap([t for q in G for t in q.g])) for n, G in zip(s.suku, s.glif)]
 
     @property
     def tanda(s):

@@ -15,7 +15,7 @@ AKAR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(AKAR))
 from khat.eksport import eksport
 from khat.semak import ukur
-from khat.bentuk import RANGKA
+from khat.gaya import DAFTAR, ambil
 from khat.tajuk import Tajuk, buka
 from khat.teks import BARIS, HURUF, Khat
 
@@ -29,24 +29,25 @@ def kotak(svg):
     return np.array(r)
 
 
-def semua_bentuk(c):
+def semua_bentuk(a):
     """satu huruf dalam setiap bentuk dan beberapa jiran: bersambung, tiada tanda tercicir, titik dekat hurufnya"""
-    r, masalah = RANGKA[HURUF[c][0]], []
+    gaya, c = a
+    r, masalah = ambil(gaya).RANGKA[HURUF[c][0]], []
     teks = [c, 'د' + c]
     if r[3]:
         teks += ['ب' + c, 'ل' + c, 'ع' + c]
     if r[1] and c != 'ة':
         teks += [c + 'ب', 'ب' + c + 'ب', 'س' + c + 'ج', 'م' + c + 'ا', c + 'م', c + 'ر']
     for t in teks:
-        k = Khat({'teks': t})
+        k = Khat({'teks': t, 'gaya': gaya})
         if any('TIADA RUANG' in a for a in k.amaran):
-            masalah.append((t, k.amaran))
+            masalah.append((gaya, t, k.amaran))
         for n, g in k.huruf:
             keping = [p for p in getattr(g, 'geoms', [g]) if p.area > 30]
             if len(keping) > 1 + sum(n.endswith(x) for x in 'كڬڭ'):       # kaf kecil memang berasingan
-                masalah.append((t, f'{n} terputus kepada {len(keping)}'))
+                masalah.append((gaya, t, f'{n} terputus kepada {len(keping)}'))
         if sum(j.startswith('titik') or j == 'hamzah' for _, j, _ in k.tanda) != sum(x is not None for kt in k.kata for s in kt for h in s for x in [h.titik()] if not x or x[0] not in ('maddah', 'wasla')):
-            masalah.append((t, 'bilangan titik salah'))
+            masalah.append((gaya, t, 'bilangan titik salah'))
     return masalah
 
 
@@ -84,9 +85,9 @@ def main():
         print('lulus: tajuk asas sepadan dengan contoh, 4 versi dieksport')
 
         with ProcessPoolExecutor() as p:
-            rosak = [m for r in p.map(semua_bentuk, HURUF) for m in r]
+            rosak = [m for r in p.map(semua_bentuk, [(n, c) for n in DAFTAR for c in HURUF], chunksize=4) for m in r]
             assert not rosak, rosak
-            print(f'lulus: {len(HURUF)} huruf dalam semua bentuk, bersambung dan titiknya cukup')
+            print(f'lulus: {len(HURUF)} huruf dalam semua bentuk dan {len(DAFTAR)} jenis khat, bersambung dan titiknya cukup')
             for t, b, a in p.map(satu_teks, [*TEKS, AYAT]):
                 asal = unicodedata.normalize('NFC', t)
                 if t is not TEKS[-1] and 'الله' not in t:
