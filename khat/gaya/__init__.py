@@ -5,6 +5,7 @@ DAFTAR = {      # nama: (modul, keterangan)
     'thuluth': ('thuluth', 'Thuluth: tinggi, penuh harakat, untuk tajuk'),
     'nasakh': ('nasakh', 'Nasakh: kecil, jelas, untuk teks dan bacaan'),
     'riqah': ('riqah', "Riq'ah: pendek, tebal, tulisan harian"),
+    'farisi': ('farisi', "Farisi (nasta'liq): kata menurun, batang nipis, mangkuk tebal"),
 }
 SAMA = {'naskh': 'nasakh', 'naskhi': 'nasakh', 'ruqah': 'riqah', "riq'ah": 'riqah', 'tsuluts': 'thuluth', 'thulus': 'thuluth',
         'nastaliq': 'farisi', "nasta'liq": 'farisi', 'taliq': 'farisi', "ta'liq": 'farisi', 'jali': 'diwani-jali', 'jali-diwani': 'diwani-jali',

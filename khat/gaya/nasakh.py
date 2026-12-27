@@ -6,7 +6,7 @@ Nod dalam perseratus kecil: mata pena = 11.5, garis tengah tarikan dasar di y = 
 from ..bentuk import Bentuk
 from .mata import GayaPena, Pena
 
-P = Pena(44, 60, 5, 4)
+P = Pena(42, 62, 3, 4)
 g = P.g
 
 
@@ -297,7 +297,7 @@ def mim_a():
 
 
 def mim_m():
-    return b(masuk(-46), g((-10, 0, .8), (-15, -11), (-25, -12), (-30, -1), (-24, 9), (-13, 9), (-9, 0, .8)), keluar=(-46, 0), tx=-20)
+    return b(masuk(-7), g((-6, 0), (-14, -5), (-24, -5), (-33, 0), (-48, 0)), g((-9, 0, .7), (-9, 11, .8), (-19, 18, .9), (-31, 14, .85), (-34, 1, .7)), keluar=(-48, 0), tx=-21)
 
 
 def mim_h():
@@ -305,7 +305,7 @@ def mim_h():
 
 
 def he_a():
-    return b(g((-22, -39, .4), (-12, -29), (-4, -16), (0, -3), '/', (-12, 0), (-26, -1), (-34, -7), (-31, -17), (-20, -22), (-14, -13), (-15, -2, .7)), g((-6, -1), (-28, 0), (-50, 0)), keluar=(-50, 0), tx=-18)
+    return b(g((-22, -42, .4), (-11, -31, .95), (-3, -16), (1, -3), '/', (-13, 0), (-28, -1), (-39, -6, .95), (-38, -18, .85), (-27, -26, .8), (-17, -17, .7), (-15, -2, .6)), g((-6, -1), (-30, 0), (-54, 0)), keluar=(-54, 0), tx=-19)
 
 
 def he_m():
@@ -349,7 +349,7 @@ class Nasakh(GayaPena):
     ATAS, BARIS, ALIF = -170, 760, (5, 7.5)
     BAWAH = {'ha', 'mim'}
     GARIS = {'L': 116}
-    BESAR = 1.05
+    BESAR = .88
     TITIK, JAUH = 46, 80
 
     def rangka(s):
