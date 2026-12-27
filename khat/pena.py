@@ -9,6 +9,7 @@ import math
 from pathlib import Path
 
 import numpy as np
+import shapely
 from scipy.interpolate import BSpline, CubicSpline, PchipInterpolator
 from scipy.ndimage import gaussian_filter1d
 from shapely import affinity as af
@@ -51,12 +52,8 @@ class St:
         w=np.hypot(*s.h.T)*2+1e-6
         t=np.clip((w-9)/16,0,1);t=t*t*(3-2*t);k=1+(gain-1)*t+add/w
         h=s.h*k[:,None];a=s.c-h;b=s.c+h
-        q=[]
-        for i in range(len(a)-1):
-            p=Polygon([a[i],a[i+1],b[i+1],b[i]])
-            if not p.is_valid:p=p.convex_hull if p.area<1 else p.buffer(0) 
-            q.append(Polygon([a[i],a[i+1],b[i+1],b[i]]).convex_hull)
-        return unary_union([x.buffer(.35,2) for x in q if x.area>0])
+        q=shapely.convex_hull(shapely.multipoints(np.stack([a[:-1],a[1:],b[1:],b[:-1]],1)))
+        return shapely.union_all(shapely.buffer(q[shapely.area(q)>0],.35,quad_segs=2))
 def F(n,i,N=None):
     c,h,m=_load(n)[i];K=len(c);N=N or max(140,2*m)
     t=np.r_[[0]*3,np.linspace(0,1,K-2),[1]*3];s=np.linspace(0,1-1e-9,N)

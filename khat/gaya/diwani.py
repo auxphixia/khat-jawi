@@ -343,15 +343,15 @@ class Diwani(GayaPena):
         z = .25
         k.x0, k.y0, k.vw, k.vh, k.z, k.W, k.H = x0, y0, x1 - x0, y1 - y0, z, int((x1 - x0) * z) + 1, int((y1 - y0) * z) + 1
         jauh = distance_transform_edt(k.topeng(ss=2) < .05) / z
-        yy, xx = np.mgrid[0:k.H, 0:k.W]
         acak, hasil = np.random.default_rng(11), []
         # tanda ihmal sahaja (v, cangkuk, sin, ha, ra kecil): bukan bentuk baris, supaya bacaan tidak keliru
-        r = lambda jenis, k: lambda: s.rupa(jenis, k=k, tekan=.72)
+        r = lambda jenis, k: s.rupa(jenis, k=k, tekan=.72)
         besar = [r('v', 1.), r('tirnak', 1.1), r('v', 1.), r('ha', 1.3), r('tirnak', 1.1), r('v', 1.), r('sin', .75)]
         sedang = [r('v', .66), r('tirnak', .75), r('ra', .7), r('v', .66)]
         for jari, bentuk, ruang in ((40, besar, 10), (27, sedang, 9), (5.5, None, 9)):
             calon = np.argwhere(jauh > jari + ruang)
             acak.shuffle(calon)
+            m = int((2 * jari + ruang) * z) + 2         # hanya kawasan sekeliling hiasan baharu yang berubah
             for n, (j, i) in enumerate(calon):
                 if jauh[j, i] <= jari + ruang:
                     continue
@@ -360,10 +360,13 @@ class Diwani(GayaPena):
                     q = Point(x, y).buffer(jari, 6)
                     nama = 'titikhalus'
                 else:
-                    q = af.translate(bentuk[int(acak.integers(len(bentuk)))](), x, y)
+                    q = af.translate(bentuk[int(acak.integers(len(bentuk)))], x, y)
                     nama = 'halus'
                 hasil.append((None, nama, q, None))
-                jauh = np.minimum(jauh, np.hypot((xx - i) / z, (yy - j) / z) - jari)
+                a, c = max(0, j - m), max(0, i - m)
+                kawasan = jauh[a:j + m + 1, c:i + m + 1]
+                yy, xx = np.ogrid[a:a + kawasan.shape[0], c:c + kawasan.shape[1]]
+                np.minimum(kawasan, np.hypot((xx - i) / z, (yy - j) / z) - jari, out=kawasan)
         return hasil
 
     def rangka(s):

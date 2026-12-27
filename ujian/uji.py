@@ -1,5 +1,6 @@
-"""python3 ujian/uji.py   Ujian ringkas; tidak menilai kecantikan khat, itu kerja mata."""
+"""python3 ujian/uji.py [jenis khat ...]   Ujian ringkas; tidak menilai kecantikan khat, itu kerja mata."""
 import json
+import os
 import re
 import subprocess
 import sys
@@ -8,6 +9,8 @@ import unicodedata
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+os.environ.setdefault('OMP_NUM_THREADS', '1')       # satu benang setiap proses: lebih laju bila banyak proses serentak
+os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
 import numpy as np
 from PIL import Image
 
@@ -15,7 +18,7 @@ AKAR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(AKAR))
 from khat.eksport import eksport
 from khat.semak import ukur
-from khat.gaya import DAFTAR, ambil
+from khat.gaya import DAFTAR, ambil, nama_gaya
 from khat.tajuk import Tajuk, buka
 from khat.teks import BARIS, HURUF, Khat
 
@@ -29,6 +32,9 @@ def kotak(svg):
     return np.array(r)
 
 
+TITIK = {'titik1', 'titik2', 'titik3', 'titik3b'}
+
+
 def semua_bentuk(a):
     """satu huruf dalam setiap bentuk dan beberapa jiran: bersambung, tiada tanda tercicir, titik dekat hurufnya"""
     gaya, c = a
@@ -38,6 +44,8 @@ def semua_bentuk(a):
         teks += ['ب' + c, 'ل' + c, 'ع' + c]
     if r[1] and c != 'ة':
         teks += [c + 'ب', 'ب' + c + 'ب', 'س' + c + 'ج', 'م' + c + 'ا', c + 'م', c + 'ر']
+    if gaya == 'diwani-jali':       # huruf Diwani yang sama, hanya ruangnya diisi
+        teks = teks[:1] + teks[2:3]
     for t in teks:
         k = Khat({'teks': t, 'gaya': gaya})
         if any('TIADA RUANG' in a for a in k.amaran):
@@ -46,7 +54,7 @@ def semua_bentuk(a):
             keping = [p for p in getattr(g, 'geoms', [g]) if p.area > 30]
             if len(keping) > 1 + sum(n.endswith(x) for x in 'كڬڭ'):       # kaf kecil memang berasingan
                 masalah.append((gaya, t, f'{n} terputus kepada {len(keping)}'))
-        if sum(j.startswith('titik') or j == 'hamzah' for _, j, _ in k.tanda) != sum(x is not None for kt in k.kata for s in kt for h in s for x in [h.titik()] if not x or x[0] not in ('maddah', 'wasla')):
+        if sum(j in TITIK or j == 'hamzah' for _, j, _ in k.tanda) != sum(x is not None for kt in k.kata for s in kt for h in s for x in [h.titik()] if not x or x[0] not in ('maddah', 'wasla')):
             masalah.append((gaya, t, 'bilangan titik salah'))
     return masalah
 
@@ -63,9 +71,14 @@ TEKS = ['سلامت هاري راي عيد الفطري', 'ڤجابت اݢام �
         'رئيس مؤسسة آل الشيخ', 'ضرب ظلال غزال خوخ ذئب', 'مڽاڽي ۏيتامين کلوارݢ', '(١٤٤٨) صحة؟ نعم، شكرا!']
 
 
-def satu_teks(t):
-    k = Khat({'teks': t})
-    return t, dibaca(k), k.amaran
+def satu_teks(a):
+    n, t = a
+    k = Khat({'teks': t, 'gaya': n})
+    return n, t, dibaca(k), k.amaran
+
+
+def satu_tajuk(f):
+    return f, ukur(buka(f))[1]
 
 
 def jalan(*a):
@@ -73,6 +86,7 @@ def jalan(*a):
 
 
 def main():
+    pilih = [nama_gaya(n) for n in sys.argv[1:]] or list(DAFTAR)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         t = Tajuk(AKAR / 'tajuk/majlis-tilawah-lahad-datu.json')
@@ -85,29 +99,29 @@ def main():
         print('lulus: tajuk asas sepadan dengan contoh, 4 versi dieksport')
 
         with ProcessPoolExecutor() as p:
-            rosak = [m for r in p.map(semua_bentuk, [(n, c) for n in DAFTAR for c in HURUF], chunksize=4) for m in r]
-            assert not rosak, rosak
-            print(f'lulus: {len(HURUF)} huruf dalam semua bentuk dan {len(DAFTAR)} jenis khat, bersambung dan titiknya cukup')
-            for t, b, a in p.map(satu_teks, [*TEKS, AYAT]):
+            tajuk = p.map(satu_tajuk, sorted((AKAR / 'tajuk').glob('*.json')))
+            teks = p.map(satu_teks, [('thuluth', AYAT), *((n, t) for n in pilih for t in TEKS)])
+            rosak = [m for r in p.map(semua_bentuk, [(n, c) for n in pilih for c in HURUF], chunksize=2) for m in r]
+            assert not rosak, (len(rosak), rosak[:12])
+            print(f'lulus: {len(HURUF)} huruf dalam semua bentuk dan {len(pilih)} jenis khat, bersambung dan titiknya cukup')
+            for n, t, b, a in teks:
                 asal = unicodedata.normalize('NFC', t)
                 if t is not TEKS[-1] and 'الله' not in t:
-                    assert b == asal, (asal, b)
-                assert not any('TIADA RUANG' in x for x in a), (t, a)
+                    assert b == asal, (n, asal, b)
+                assert not any('TIADA RUANG' in x for x in a), (n, t, a)
+            for f, masalah in tajuk:
+                berat = [m for m in masalah if 'TIADA RUANG' in m or 'bersentuh' in m or m.startswith('alif')]
+                assert not berat, (f.name, berat)
+                print(f'lulus: {f.stem}, huruf tidak bersentuh dan semua tanda ada tempat')
             k = Khat({'teks': AYAT})
             assert len([1 for _, j, _ in k.tanda if not j.startswith('titik') and j not in ('hamzah', 'wasla')]) == sum(c in BARIS for c in unicodedata.normalize('NFC', AYAT))
-            print(f'lulus: {len(TEKS) + 1} teks Jawi dan Arab, huruf dan baris Al-Ikhlas sama dengan teks asal')
+            print(f'lulus: {len(TEKS)} teks Jawi dan Arab dalam {len(pilih)} jenis khat, huruf dan baris Al-Ikhlas sama dengan teks asal')
         a = Khat({'teks': 'دار ية'}).suku
         assert a == ['د', 'ا', 'ر', 'ية'], a
         a, b = Khat({'teks': 'بيت دار'}), Khat({'teks': 'بيت دار', 'laras': [{'suku': 1, 'dx': -100}, {'suku': 0, 'huruf': 0, 'regang': 60}, {'tanda': 0, 'dx': 0, 'dy': 30}]})
         lebar = lambda k: k.huruf[0][1].bounds[2] - k.huruf[-1][1].bounds[0]
         assert 120 < lebar(b) - lebar(a) < 200 and b.tanda[0][2].bounds[1] > a.tanda[0][2].bounds[1] + 15
         print('lulus: laras suku, sambungan dan tanda')
-
-        for f in sorted((AKAR / 'tajuk').glob('*.json')):
-            _, masalah = ukur(buka(f))
-            berat = [m for m in masalah if 'TIADA RUANG' in m or 'bersentuh' in m or m.startswith('alif')]
-            assert not berat, (f.name, berat)
-            print(f'lulus: {f.stem}, huruf tidak bersentuh dan semua tanda ada tempat')
 
         r = jalan('baharu', 'dal', 'alif', 'yar', 'ha', '-o', tmp / 'daerah.json')
         d = json.loads((tmp / 'daerah.json').read_text(encoding='utf-8'))
@@ -121,6 +135,10 @@ def main():
         assert r.returncode and '世' in r.stderr and not (tmp / 'y.json').exists()
         r = jalan('tulis', 'سلام', '-o', tmp / 'salam.json', '--hasil', tmp)
         assert r.returncode == 0 and (tmp / 'salam-semak.png').exists(), r.stderr
+        r = jalan('tulis', 'سلام', '-g', 'nastaliq', '-o', tmp / 'farisi.json', '--hasil', tmp)
+        assert r.returncode == 0 and json.loads((tmp / 'farisi.json').read_text(encoding='utf-8'))['gaya'] == 'farisi', r.stderr
+        r = jalan('tulis', 'سلام', '-g', 'entah', '-o', tmp / 'z.json')
+        assert r.returncode and 'tiada' in r.stderr and not (tmp / 'z.json').exists()
         r = jalan('bina', tmp / 'salam.json', '-o', tmp, '--lebar', 700)
         assert r.returncode == 0 and (tmp / 'salam-kertas-lama.png').exists(), r.stderr
         print('lulus: rangka baharu, semakan, dan huruf yang belum ada ditolak dengan jelas')
