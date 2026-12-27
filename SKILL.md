@@ -1,16 +1,16 @@
 ---
 name: khat-thuluth
-description: Lukis tajuk khat thuluth Jawi sebaris (SVG dan PNG emas, hitam lutsinar atau dakwat atas kertas lama) goresan demi goresan, bukan taip guna fon. Guna skill ini setiap kali pengguna minta khat, kaligrafi Jawi atau Arab, tulisan thuluth, tajuk Jawi untuk poster, sijil, backdrop, majlis atau masjid, atau minta khat sedia ada dibaiki sebab "tak nampak macam khat", huruf salah baca, titik salah tempat, hiasan terlalu banyak atau pena terlalu nipis. Use for thuluth calligraphy, Jawi title lettering and khat artwork.
+description: Tulis sebarang teks Jawi atau Arab sebagai khat thuluth (SVG dan PNG emas, hitam lutsinar atau dakwat atas kertas lama), dilukis goresan demi goresan, bukan taip guna fon. Guna skill ini setiap kali pengguna minta khat, kaligrafi Jawi atau Arab, tulisan thuluth, nama, doa, zikir atau ayat dalam khat, tajuk Jawi untuk poster, sijil, backdrop, majlis atau masjid, atau minta khat sedia ada dibaiki sebab "tak nampak macam khat", huruf salah baca, titik salah tempat, hiasan terlalu banyak atau pena terlalu nipis. Use for thuluth calligraphy, Jawi or Arabic lettering and khat artwork.
 ---
 
-# Khat thuluth sebaris
+# Khat thuluth
 
-Skill ini melukis huruf sebagai goresan pena lalu menyusunnya rapat, kanan ke kiri. Hasilnya draf yang kemas untuk
-dibawa kepada khattat atau guru Jawi. Ia bukan pengganti mereka.
+Taip teks, skill ini pilih bentuk setiap huruf (tunggal, awal, tengah, akhir), sambung dengan goresan pena, rapatkan kanan
+ke kiri, dan letak titik serta baris dekat hurufnya sendiri. Semua huruf Arab dan huruf khas Jawi ada: چ ڠ ڤ ݢ ڽ ۏ.
+Carta penuh: `contoh/carta-huruf.png`.
 
-**Had yang penting, beritahu pengguna di awal:** skill ini *tidak* boleh menulis sebarang teks. Yang ada cuma kumpulan
-huruf dalam `python3 -m khat senarai` (gambar: `contoh/huruf-yang-ada.png`). Huruf lain kena dilukis dahulu, dan itu
-kerja teliti, bukan satu arahan. Lihat `rujukan/huruf.md`.
+**Hasilnya draf yang kemas, bukan karya khattat.** Beritahu pengguna di awal: ejaan, baris dan bentuk huruf perlu disemak
+khattat atau guru Jawi sebelum cetakan rasmi.
 
 ## Sediakan
 
@@ -24,76 +24,81 @@ python3 ujian/uji.py
 
 ## Aliran kerja
 
-1. **Sahkan ejaan Jawi dahulu.** Tunjuk teks Jawi kepada pengguna sebelum melukis, dan sebut perkataan mana yang kau tak
-   pasti. Ejaan salah merosakkan semua kerja selepasnya. Ejaan nama tempat ikut kata pengguna: Lahad Datu ialah
-   **لاهد داتو**, bukan لحد داتو.
-2. **Pecahkan teks kepada kumpulan bersambung** dan padankan dengan `python3 -m khat senarai`. Alif, dal, ra dan waw
-   memutuskan sambungan. Contoh: داتو = `dal alif tuw`.
-   - Semua kumpulan ada: terus ke langkah 3.
-   - Ada yang tiada: beritahu pengguna huruf mana, kemudian lukis ikut `rujukan/huruf.md`. Jangan ganti dengan fon dan
-     jangan guna huruf yang lebih kurang serupa.
-3. **Buat rangka.** Titik dan baris disalin daripada tajuk asas, jadi baris itu ikut perkataan *asal*.
+1. **Sahkan teks dahulu.** Ejaan salah merosakkan semua kerja selepasnya.
+   - Teks rumi: tukar ke Jawi, tunjuk kepada pengguna, dan sebut perkataan mana yang kau tak pasti. Ejaan nama ikut kata
+     tuannya. Contoh: Lahad Datu ialah **لاهد داتو**, bukan لحد داتو.
+   - Ayat Al-Quran, hadis dan doa: salin dari sumber yang boleh dibuka, bukan dari ingatan. Selepas dilukis, banding huruf
+     demi huruf dan baris demi baris dengan sumber itu, dan beritahu sumbernya.
+   - Skill ini hanya melukis baris yang ada dalam teks. Jangan tambah baris sendiri tanpa memberitahu. Satu pengecualian:
+     lafaz Allah tanpa baris diberi syaddah dan alif tegak, dan laporan menyebutnya.
+2. **Tulis.**
    ```bash
-   python3 -m khat baharu tila wau ha alif alqur hamza alif nun -o tajuk/tilawah-alquran.json
+   python3 -m khat tulis "سلامت هاري راي" -o tajuk/hari-raya.json
    ```
-   Isi `teks`, betulkan baris ikut perkataan baharu. Format fail ada di bawah.
-4. **Semak, lihat, betulkan, ulang.**
+   Pilihan: `--baris 2` untuk pecah kepada dua baris, `--hias 4` untuk empat pengisi kecil, `@fail.txt` ganti teks panjang.
+   Huruf yang tiada bentuk ditolak dengan namanya, dan tiada apa-apa ditulis.
+3. **Buka gambar semakan.** Ukuran tidak nampak huruf yang salah baca. Lihat besar dan kecil. Baca semula perkataan itu dari
+   gambar, bukan dari ingatan, kemudian semak setiap titik dan setiap baris.
+4. **Laras kalau perlu**, ikut nombor dalam gambar, kemudian `python3 -m khat semak tajuk/hari-raya.json`.
+5. **Eksport.**
    ```bash
-   python3 -m khat semak tajuk/tilawah-alquran.json -o hasil
-   ```
-   Baca laporan, kemudian **buka gambarnya**. Ukuran tidak nampak huruf yang salah baca. Lihat bahagian tanpa tanda
-   dahulu, besar dan kecil: setiap huruf mesti boleh dibaca dari bentuknya sendiri. Kemudian lihat setiap titik.
-5. **Eksport** apabila sudah kemas.
-   ```bash
-   python3 -m khat bina tajuk/tilawah-alquran.json -o hasil --versi hitam emas gelap kertas
+   python3 -m khat bina tajuk/hari-raya.json -o hasil --versi hitam emas gelap kertas
    ```
    `hitam` dan `emas` lutsinar, `gelap` emas atas hitam, `kertas` dakwat atas kertas lama (PNG sahaja; yang lain ada SVG).
    Buka setiap PNG sebelum menghantarnya.
-6. **Hantar sebagai draf.** Beritahu apa yang belum disahkan: ejaan, baris, dan bentuk huruf yang dilukis sendiri.
-   Cadangkan khattat atau guru Jawi menyemak sebelum cetak rasmi. Jangan kata "100 peratus" atau "ikut kaedah penuh".
+6. **Hantar sebagai draf.** Sebut apa yang belum disahkan: ejaan, baris, bentuk huruf. Jangan kata "100 peratus" atau "ikut
+   kaedah penuh".
 
-## Fail tajuk
+## Fail tajuk automatik
 
 ```json
 {
-  "nama": "nama-fail-hasil", "teks": "داتو", "status": "draf",
-  "huruf": [{"huruf": "dal", "v": 2, "y": -28}, {"huruf": "alif", "y": 4}, {"huruf": "tuw", "v": 2, "y": 8}],
-  "tanda": [{"jenis": "titik2", "h": 2, "x": 101, "y": -228}, {"jenis": "fatha", "h": 0, "x": 2, "y": -444}]
+  "nama": "hari-raya", "teks": "سلامت هاري راي", "status": "draf", "baris": 1, "hias": 0,
+  "laras": [
+    {"suku": 3, "dx": 20, "dy": 0},
+    {"suku": 0, "huruf": 1, "regang": 60},
+    {"tanda": 4, "dx": -15, "dy": -10}
+  ]
 }
 ```
 
-- `huruf`: ikut turutan baca. `v` pilih bentuk, `y` naik (tolak) atau turun (tambah), `dx` geser selepas dirapatkan
-  (tolak = ke kiri), `k` skala.
-- `tanda`: `h` nombor kumpulan yang memiliki tanda itu, `x` dari tengah kumpulan (tambah = ke kanan), `y` dari garis
-  dasar (tolak = ke atas). Pilihan: `k` skala, `L` panjang fatha atau kasra, `gap` jarak paling dekat.
-- Tanda diletak ikut turutan. Letak titik dahulu, kemudian baris, ihmal, pengisi. Mesin menganjakkan tanda yang
-  terlanggar huruf; anjakan besar atau tiada ruang disebut dalam laporan.
-- Satu titik (lebar mata pena) lebih kurang 58 unit.
+- **suku** ialah kumpulan huruf yang bersambung, nombor hijau dalam gambar. `dx` tambah = ke kanan (lebih rapat), tolak = ke
+  kiri (lebih renggang); suku selepasnya ikut bergerak. `dy` tolak = naik.
+- **regang** memanjangkan sambungan selepas huruf ke-`huruf` (kira dari 0) dalam suku itu. Tatwil `ـ` dalam teks buat kerja
+  yang sama.
+- **tanda** ialah titik atau baris, nombor jingga. `dx` dan `dy` ialah permintaan; mesin tetap cari ruang yang tidak
+  menyentuh dakwat lain.
+- `jarak_baris` jarak antara baris, asal 830. Satu titik (lebar mata pena) lebih kurang 58 unit.
+- Laporan "TIADA RUANG" bermakna satu tanda tidak dilukis. Itu mesti dibaiki dengan `regang` atau `dx`, jangan dihantar.
 
-## Kaedah ringkas
+## Bila perlu susunan tangan
 
-| Perkara | Ukuran | Semak dengan |
-|---|---|---|
-| Alif | 7 hingga 9 titik; kita guna 8.6 | laporan `semak` |
-| Dal | siku di tengah, 2 titik di atas dan 2 di bawah | mata |
-| Bukaan lam-alif | 6 titik | mata |
-| Alif ke lam | 2 hingga 3 titik | mata |
-| Pena baris | satu pertiga pena huruf, semua sama condong | sudah tetap dalam kod |
-| Tiang alif dan lam | terbahagi seimbang sepanjang baris | mata |
+Untuk satu tajuk penting yang padat dan berhias, seperti `tajuk/majlis-tilawah-lahad-datu.json`, ada cara kedua: kumpulan huruf
+yang sudah digubah khusus, setiap satu diletak dengan tangan. Cara itu lebih kaya tetapi hurufnya terhad. Formatnya dalam
+`rujukan/susunan-tangan.md`.
 
-Sumber setiap ukuran, dan apa yang tiada sumber, ada dalam `rujukan/kaedah.md`. Baca sebelum mengubah bentuk huruf atau
-apabila pengguna bertanya "betul ikut kaedah ka?".
+## Apa yang kuat dan apa yang lemah
+
+- Kuat: perkataan dan ayat satu hingga tiga baris, dengan atau tanpa baris, Jawi dan Arab.
+- Lemah: ini thuluth sebaris yang boleh dibaca. Tiada susunan bertindih (istif), tiada pilihan bentuk hiasan untuk huruf yang
+  sama, dan huruf yang berulang nampak sama.
+- Mim tengah tergantung di bawah garis, seperti dalam lembaran 1866. Itu thuluth yang betul, tetapi pembaca Jawi moden mungkin
+  ambil masa membacanya. Sebut perkara ini kalau teksnya banyak mim.
+- Bentuk yang dilukis sendiri, bukan dari lembaran 1866, disenaraikan dalam `rujukan/kaedah.md`.
+- Tiada huruf Urdu, Parsi atau bahasa lain selain yang ada dalam carta. Tanda waqaf mushaf dibuang dengan amaran.
 
 ## Kesilapan yang pernah ditegur
 
 Semak semuanya sebelum hantar. Cerita dan cara baiki ada dalam `rujukan/pelajaran.md`.
 
-- Mim nampak macam **fa**: kepala mim mesti rendah dan condong, tanpa leher.
-- Dal terbaca **ra**: siku kena jelas, lengan bawah berhenti tajam.
-- Titik ta tersepit sebelah **dal** huruf seterusnya: titik duduk atas hurufnya sendiri.
-- Hiasan terlalu banyak: pengisi hanya untuk ruang yang memang kosong.
+- Mim nampak macam **fa**, dal terbaca **ra**, waw hujung nampak macam **qaf**.
+- Titik satu huruf tersepit dekat huruf lain, atau dua perkataan nampak bercantum.
+- Alif dan lam terlalu rapat sampai nampak satu batang.
+- Hiasan terlalu banyak: pengisi hanya untuk ruang yang memang kosong. Mula dengan sifar.
 - Pena terlalu nipis dan alif terlalu pendek: kelihatan macam fon, bukan khat.
-- Kumpulan masuk ke dalam mangkuk nun atau ta sebelumnya, lalu titik nun nampak milik huruf lain. Tolak dengan `dx`.
+
+Baca `rujukan/kaedah.md` sebelum mengubah bentuk huruf atau apabila pengguna bertanya "betul ikut kaedah ka?". Cara melukis
+atau menambah huruf ada dalam `rujukan/huruf.md`.
 
 ## Bahan rujukan pengguna
 

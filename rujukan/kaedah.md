@@ -27,11 +27,21 @@ Titik ialah satu tekan mata pena, jadi ukuran ikut lebar pena, bukan sentimeter.
 Contoh khat sebaris yang diukur semasa kerja asal: goresan paling tebal 7.4 hingga 7.7% daripada tinggi baris, liputan
 dakwat 23 hingga 24%. Tajuk asas repo ini: 7.4% dan 21.8%. Ini penanda aras rupa, bukan peraturan khat.
 
+## Bentuk mana dari lembaran 1866, bentuk mana lukisan sendiri
+
+| Dari lembaran, dipotong dan disambung | Campuran: sebahagian lembaran, sebahagian sendiri | Lukisan sendiri sepenuhnya |
+|---|---|---|
+| ain dan ghain semua bentuk; jim tunggal; nun hujung; mangkuk sin, sad dan qaf; ekor ra | sin; waw; nun tunggal; ba, ta, tha tunggal dan hujung; ya; sad; ta (ط); lam; dal hujung; ra tunggal; alif hujung; lam-alif hujung; jim awal dan tengah; fa, qaf dan mim hujung; kaf tunggal dan hujung | gigi ba-nun-ya; kepala fa dan qaf awal, mata fa tengah; mim awal dan tengah; ha semua bentuk; dal, ha dan lam-alif tunggal; kaf awal dan tengah; ک ݢ hujung; hamzah; angka; tanda baca; semua baris |
+
+Lajur ketiga paling perlu disemak khattat. Ia mengikut bentuk thuluth yang biasa, tetapi tiada goresan sumber di belakangnya.
+
 ## Pertimbangan sendiri, minta khattat semak
 
-- Kepala mim di awal *majlis*, dal tunggal, ha tunggal dan lam-alif tunggal: tiada dalam lembaran 1866, dilukis sendiri.
-- Waw ekor pendek terbuka (`v: 2`) dilihat pada waw yang tidak bersambung dalam album [1]. Di sini ia disambung kepada ta.
-- Tiga titik pa dan nga: tiada sumber thuluth untuk huruf khas Jawi ini.
+- Mim tengah digantung di bawah garis, ikut lembaran 1866. Ada juga mim tengah yang duduk atas garis dalam thuluth; ia belum ada.
+- Kaf Jawi ک dan ݢ di hujung dilukis dengan lengan dan perahu, tanpa kaf kecil, supaya beza daripada ك.
+- Titik ڽ: di bawah pada awal dan tengah, di dalam mangkuk pada tunggal dan hujung. Ini ikut nota Unicode untuk huruf itu [6].
+- Tiga titik ڤ, ڠ dan چ: tiada sumber thuluth untuk huruf khas Jawi ini, jadi susunannya ikut titik tha dan syin.
+- Waw ekor pendek terbuka dilihat pada waw yang tidak bersambung dalam album [1]. Di sini ia juga disambung.
 - Pilihan baris pada perkataan Melayu.
 - Tiada sumber Melayu dengan ukuran penuh yang dapat dibuka semasa kajian.
 
@@ -42,5 +52,7 @@ dakwat 23 hingga 24%. Tajuk asas repo ini: 7.4% dan 21.8%. Ini penanda aras rupa
 3. TDV İslâm Ansiklopedisi, "İstif": https://islamansiklopedisi.org.tr/istif (dibuka semula 27 Dis 2026)
 4. Buku teks *Hüsn-i Hat* kelas 10, Kementerian Pendidikan Turki (MEB), dibaca 26 Dis 2026.
 5. Artikel PMC7255603, dibaca 26 Dis 2026.
+6. Unicode Standard, bahagian Arabic, tentang U+06BD, dipetik dalam dokumen L2/09-146.
+7. Teks Al-Fatihah 1:1 dan Al-Ikhlas untuk contoh: islamicity.org/QuranPlus, dibuka 27 Dis 2026. Tanda waqaf tidak termasuk.
 
 Bentuk goresan pula dipadankan dengan lembaran lain daripada penulis yang sama, bertarikh 1866. Lihat `../KREDIT.md`.

@@ -1,49 +1,46 @@
-# Melukis huruf baharu
+# Bentuk huruf: cara ia disimpan, diubah dan ditambah
 
-Kumpulan huruf ialah fungsi dalam `khat/huruf.py` yang memulangkan senarai goresan, didaftarkan dalam `khat/susun.py`.
+Semua bentuk untuk teks automatik ada dalam `khat/bentuk.py`. Lihat semuanya: `python3 -m khat carta -o hasil/carta.png`.
 
-## Apa yang ada
+## Empat bentuk
 
-Kumpulan siap: `python3 -m khat senarai --gambar hasil/huruf.png`.
+`RANGKA['ba'] = (tunggal, awal, tengah, akhir)`. Satu rangka dikongsi huruf yang berbeza titik sahaja: ب ت ث پ memakai `ba`.
+Titik dan rangka bagi setiap huruf ada dalam jadual `HURUF` di `khat/teks.py`.
 
-Goresan mentah dari lembaran 1866 dalam `data/strok.json`, dipanggil `F(nama, i)`: `alif`, `la`, `jim`, `sin`, `sinpj` (sin
-panjang), `ain`, `ainmed` (ain tengah), `fara` (fa-ra), `fadal` (fa-dal), `qaf`, `kafba` (kaf-ba), `kafpj` (kaf panjang), `mim`,
-`mimra`, `nun`, `hafin` (ha/jim hujung), `hainit` (ha awal), `wau`, `raj` (ra), `panjang`. Sebahagiannya belum dipakai oleh mana-mana
-kumpulan, jadi ia bahan mula yang baik.
+Setiap fungsi memulangkan `Bentuk(goresan, keluar, dasar, tx, dalam)`:
 
-**Belum ada langsung:** sad, dad, ta (ط), za, ba atau ta tunggal, kaf dan lam tunggal, mim hujung, ya hujung, ca, ga dan
-lain-lain. Banyak huruf yang ada pun cuma dalam kedudukan yang dipakai tajuk asas.
+- Sambungan kanan (bentuk tengah dan akhir) bermula di **(0, 0)**. Sambungan kiri (awal dan tengah) keluar di `keluar`. Kedua-duanya
+  memakai `J(x, y)`: garis mendatar dengan mata pena yang sama, jadi mana-mana dua huruf boleh bertemu tanpa bucu.
+- `dasar`: berapa huruf akhir itu turun dari titik sambung. `tx`: tempat titik di sepanjang huruf. `dalam`: tempat titik di
+  dalam mangkuk (jim, nun).
+- y ke bawah. Goresan penuh lebar 28 hingga 36 sebelum pena ditebalkan 1.51 kali. Puncak alif di -470.
 
-## Alat dalam `khat/pena.py`
+## Tambah huruf yang cuma beza titik
+
+Satu baris dalam `HURUF`, contohnya `'ٹ': ('ba', 'titik2', 'atas')`. Jenis tanda ada dalam `khat/tanda.py`.
+
+## Ubah atau lukis bentuk
+
+Alat dalam `khat/pena.py`:
 
 - `N([(x, y, lebar), ...])` goresan sendiri melalui titik-titik itu. `a0` dan `a1` darjah potongan mata pena di hujung.
-- `F(nama, i)` goresan dari lembaran; `.cut(p0, p1)` ambil sebahagian, `.mv`, `.sc`, `.rot`, `.taper(a, b)` tiruskan hujung.
+- `F(nama, i)` goresan dari lembaran 1866 (`data/strok.json`); `.cut(p0, p1)` ambil sebahagian, `.mv`, `.sc`, `.rot`,
+  `.taper(a, b)` tiruskan hujung.
 - `chain(a, b, r=12)` sambung jadi satu tarikan yang licin. `rev(s)` terbalikkan arah.
 
-Ukuran lembaran: satu titik lebih kurang 38 unit, goresan penuh lebar 28 hingga 36, dan y ke bawah.
-
-## Contoh yang sudah diuji: ra tunggal
-
-```python
-# khat/huruf.py
-def ra(v=0):
-    """ra tunggal: kepala lukisan sendiri, ekor dari lembaran 1866; belum disemak khattat"""
-    kepala = N([(556, 318, 3), (566, 336, 18), (572, 362, 28), (566, 392, 27)])
-    ekor = F('fara', 0).cut((548, 418), (263, 468))
-    return [chain(kepala, ekor, r=9).taper(0, 40, .12)]
-
-# khat/susun.py, dalam DAFTAR: (fungsi, garis dasar dalam ukuran asal, goresan yang dipanjangkan)
-'ra': (H.ra, 475, ()),
-# dan dalam MAKNA
-'ra': 'ر tunggal',
-```
-
-Goresan tegak (alif, lam) perlu `None` atau nombor goresannya di tempat `()`, supaya ia dipanjangkan sama tinggi dengan alif lain.
-
-## Turutan kerja
+Turutan kerja:
 
 1. Cari contoh huruf itu dalam latihan bertitik seorang khattat, bukan fon dan bukan poster. Kira titiknya.
-2. Lukis, kemudian lihat dengan `senarai --gambar` di sebelah huruf lain: tebal, condong dan garis dasar mesti sepadan.
-3. Lihat huruf itu kecil dan tanpa titik. Kalau boleh terbaca huruf lain, bentuknya belum betul.
-4. Tambah titiknya pada fail tajuk, kemudian `semak`.
-5. Catat dalam `kaedah.md` sama ada bentuk itu dari sumber atau lukisan sendiri.
+2. Lukis, lihat dalam carta di sebelah huruf lain: tebal, condong dan garis dasar mesti sepadan.
+3. Uji dalam perkataan sebenar: selepas gigi, selepas lam, sebelum jim, sebelum alif, di hujung.
+4. Lihat kecil dan tanpa titik. Kalau boleh terbaca huruf lain, bentuknya belum betul.
+5. Jalankan `ujian/uji.py`, dan catat dalam `kaedah.md` sama ada bentuk itu dari sumber atau lukisan sendiri.
+
+## Cara susunan berjalan (`khat/teks.py`)
+
+1. `baca`: teks dipecah kepada kata dan suku; angka 0-9 jadi ٠-٩; huruf yang tiada bentuk ditolak.
+2. `bina_suku`: huruf disambung kanan ke kiri. Huruf sebelum jim duduk lebih tinggi. Lengan kaf dan batang tegak dijarakkan.
+3. `susun_baris`: suku dirapatkan mengikut bentuk sebenar. Ekor ra, waw dan mim boleh masuk ke bawah huruf seterusnya.
+   `RAPAT`, `KATA` dan `TEGAK` ialah jarak dalam kata, antara kata, dan antara batang tegak.
+4. `letak_tanda`: semua titik dahulu, kemudian baris. Setiap tanda mencari ruang terdekat yang tidak menyentuh dakwat dan lebih
+   dekat dengan hurufnya sendiri daripada huruf lain. Kalau tiada ruang, sambungan dipanjangkan sedikit dan dicuba semula.

@@ -10,8 +10,8 @@ from .huruf import titik
 from .pena import N, shape
 
 KELAS = {
-    'titik': ('titik1', 'titik2', 'titik2v', 'titik3'),          # wajib: menentukan huruf
-    'baris': ('fatha', 'kasra', 'sukun', 'dammah', 'tegak'),     # bacaan: ikut perkataan
+    'titik': ('titik1', 'titik2', 'titik2v', 'titik3', 'titik3b', 'hamzah'),   # wajib: menentukan huruf
+    'baris': ('fatha', 'kasra', 'sukun', 'dammah', 'tegak', 'syaddah', 'maddah', 'fathatan', 'kasratan', 'dammatan', 'wasla', 'tegakbawah', 'waukecil', 'yakecil', 'mimkecil'),   # bacaan
     'ihmal': ('mim', 'sin', 'ra', 'ha', 'kaf'),                  # duduk dekat hurufnya sendiri
     'pengisi': ('v', 'tirnak', 'tirnakb'),                       # hiasan: sikit sahaja
 }
@@ -41,8 +41,22 @@ def _mim(x,y,k=1.): return [N([(-10,-10,4),(0,-20,8),(12,-14,9),(8,-4,8),(-6,-3,
 def _kaf(x,y,k=1.): return [N([(22,-34,9),(4,-22,8),(8,-12,8),(20,-4,9),(8,8,9),(-24,14,8),(-36,8,3)],n=70).sc(k).mv(x,y)]
 
 
+def _gelombang(lebar=1.):
+    return [N([(-62 * lebar, 2, 4), (-44 * lebar, -14, 14), (-18 * lebar, -14, 15), (8 * lebar, 2, 15), (34 * lebar, 6, 14), (62 * lebar, -14, 3)], n=90)]
+
+
+def hamzah():
+    """kepala ain kecil dan kaki condong; dipakai sebagai tanda dan sebagai huruf"""
+    return [N([(22, -32, 3), (3, -37, 11), (-17, -23, 14), (-13, -5, 12), (4, 3, 8)], n=90),
+            N([(36, -13, 4), (12, 1, 12), (-16, 14, 14), (-40, 20, 3)], n=90)]
+
+
+def _syaddah():
+    return [N([(40, -30, 4), (38, -4, 14), (20, 8, 15), (5, -8, 9), (2, -26, 3)], n=60), N([(2, -26, 3), (0, 0, 13), (-20, 12, 15), (-38, -2, 12), (-42, -30, 4)], n=60)]
+
+
 SKALA = {'titik1': 1.14, 'titik2': 1.14, 'titik3': 1.14, 'sukun': 1.42, 'dammah': 1.25, 'v': 1.4, 'tirnak': 1.35,
-         'sin': 1.2, 'mim': 1.35, 'ra': 1.25}
+         'sin': 1.2, 'mim': 1.35, 'ra': 1.25, 'tegak': 1.7, 'tegakbawah': 1.7, 'titik3b': 1.14, 'wasla': 1.1, 'waukecil': 1.2, 'yakecil': 1.2, 'mimkecil': 1.35}
 
 
 def rupa(jenis, k=1., v=0, L=215, w=14):
@@ -58,8 +72,33 @@ def rupa(jenis, k=1., v=0, L=215, w=14):
         return unary_union([titik(10 * k, -26 * k, k, v=v), titik(-10 * k, 25 * k, k, v=v + 1)])
     if jenis == 'titik3':
         return unary_union([titik(26.5 * k, 15 * k, k, v=v), titik(-26.5 * k, 22 * k, k, v=v + 1), titik(2 * k, -28 * k, k, v=v + 2)])
+    if jenis == 'titik3b':
+        return unary_union([titik(26.5 * k, -20 * k, k, v=v), titik(-26.5 * k, -13 * k, k, v=v + 1), titik(-2 * k, 30 * k, k, v=v + 2)])
+    if jenis == 'hamzah':
+        g = shape([q.sc(k) for q in hamzah()], 1., add=2.5, close=.8, sig=3.)
+        b = g.bounds
+        return af.translate(g, -(b[0] + b[2]) / 2, -(b[1] + b[3]) / 2)
+    if jenis in ('fathatan', 'kasratan'):
+        return unary_union([rupa('fatha', L=L, w=w), af.translate(rupa('fatha', L=L, w=w), -6, 40)])
+    if jenis == 'dammatan':
+        a = rupa('dammah', k)
+        return unary_union([a, af.translate(a, 46, -4)])
     if jenis in ('fatha', 'kasra'):
         q = _slash(0, 0, L, w)
+    elif jenis == 'syaddah':
+        q = [s.sc(k) for s in _syaddah()]
+    elif jenis == 'maddah':
+        q = [s.sc(k) for s in _gelombang()]
+    elif jenis == 'wasla':
+        q = [s.sc(k) for s in [N([(34, 8, 3), (22, -14, 12), (4, -14, 13), (-2, 4, 13), (14, 14, 13), (30, 6, 9)], n=60), N([(4, 14, 12), (-22, 16, 14), (-44, 4, 4)], n=40)]]
+    elif jenis == 'tegakbawah':
+        q = _tegak(0, 0, k)
+    elif jenis == 'waukecil':
+        q = [N([(14, -6, 6), (-2, -4, 8), (-8, -18, 8), (4, -28, 10), (15, -16, 10), (14, 4, 10), (-4, 24, 9), (-30, 34, 3)], n=70).sc(k)]
+    elif jenis == 'yakecil':
+        q = [N([(24, -26, 3), (18, -10, 11), (-2, -4, 11), (10, 8, 9), (6, 22, 11), (-22, 24, 9), (-34, 8, 3)], n=70).sc(k)]
+    elif jenis == 'mimkecil':
+        q = _mim(0, 0, k)
     elif jenis == 'tirnakb':
         q = _tirnak(0, 0, k, -1)
     else:

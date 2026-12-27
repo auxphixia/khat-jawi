@@ -1,4 +1,4 @@
-"""python3 -m khat senarai | baharu | semak | bina   (tambah -h untuk pilihan)"""
+"""python3 -m khat tulis | semak | bina | carta | senarai | baharu   (tambah -h untuk pilihan)"""
 import argparse
 import sys
 from pathlib import Path
@@ -6,12 +6,30 @@ from pathlib import Path
 from . import susun, tanda
 
 
+def periksa(t, out):
+    from .semak import gambar, ukur
+    R, X = ukur(t)
+    print('\n'.join(R))
+    if hasattr(t, 'suku'):
+        print('Suku: ' + '  '.join(f'{i}={n}' for i, n in enumerate(t.suku)))
+    print('\n'.join('! ' + x for x in X) or 'Tiada masalah yang boleh diukur')
+    print(gambar(t, f'{out}/{t.nama}-semak.png'))
+
+
 def main():
-    p = argparse.ArgumentParser(prog='khat', description='Khat thuluth sebaris, dilukis goresan demi goresan')
+    p = argparse.ArgumentParser(prog='khat', description='Khat thuluth untuk teks Jawi dan Arab, dilukis goresan demi goresan')
     s = p.add_subparsers(dest='arahan', required=True)
-    a = s.add_parser('senarai', help='kumpulan huruf dan tanda yang ada')
+    a = s.add_parser('tulis', help='teks Jawi atau Arab -> fail tajuk automatik dan gambar semakan')
+    a.add_argument('teks', help='teks dalam petikan, atau @nama-fail.txt')
+    a.add_argument('-o', '--fail', required=True, help='fail JSON yang akan ditulis')
+    a.add_argument('--baris', type=int, default=1, help='bilangan baris (asal 1)')
+    a.add_argument('--hias', type=int, default=0, help='bilangan pengisi kecil (asal 0)')
+    a.add_argument('--hasil', default='hasil', help='folder gambar semakan')
+    a = s.add_parser('carta', help='gambar semua huruf dalam semua bentuk')
+    a.add_argument('-o', '--out', default='hasil/carta-huruf.png')
+    a = s.add_parser('senarai', help='kumpulan huruf dan tanda untuk tajuk susunan tangan')
     a.add_argument('--gambar', help='tulis juga helaian contoh PNG ke fail ini')
-    a = s.add_parser('baharu', help='rangka tajuk baharu daripada kumpulan huruf yang ada')
+    a = s.add_parser('baharu', help='rangka tajuk susunan tangan daripada kumpulan huruf yang ada')
     a.add_argument('kumpulan', nargs='+', help='ikut turutan baca, cth. dal alif yar; dal:2 untuk pilih v')
     a.add_argument('-o', '--fail', required=True, help='fail JSON yang akan ditulis')
     a = s.add_parser('semak', help='ukur dan lukis gambar semakan')
@@ -33,7 +51,23 @@ def main():
             from .helaian import helaian
             print(helaian(o.gambar))
         return
-    from .tajuk import Tajuk, rangka, tulis
+    if o.arahan == 'carta':
+        from .carta import carta
+        print(carta(o.out))
+        return
+    from .tajuk import buka, rangka, tulis
+    if o.arahan == 'tulis':
+        if Path(o.fail).exists():
+            sys.exit(f'{o.fail} sudah ada; pilih nama lain supaya kerja lama tidak hilang')
+        teks = Path(o.teks[1:]).read_text(encoding='utf-8') if o.teks.startswith('@') else o.teks
+        d = {'nama': Path(o.fail).stem, 'teks': ' '.join(teks.split()), 'status': 'draf, belum disemak khattat', 'baris': o.baris, 'hias': o.hias, 'laras': []}
+        from .teks import Khat
+        t = Khat(d)             # huruf yang tiada bentuk ditolak di sini, sebelum fail ditulis
+        Path(o.fail).parent.mkdir(parents=True, exist_ok=True)
+        tulis(d, o.fail)
+        print(f'{o.fail}: {len(t.kata)} kata, {len(t.suku)} suku')
+        periksa(t, o.hasil)
+        return
     if o.arahan == 'baharu':
         if Path(o.fail).exists():
             sys.exit(f'{o.fail} sudah ada; pilih nama lain supaya kerja lama tidak hilang')
@@ -45,13 +79,9 @@ def main():
             print('Tiada titik atau baris untuk disalin, letak sendiri:', ', '.join(tiada))
         print('Baris (harakat) disalin mengikut perkataan asal. Betulkan ikut perkataan baharu, isi "teks", kemudian: semak')
         return
-    t = Tajuk(o.tajuk)
+    t = buka(o.tajuk)
     if o.arahan == 'semak':
-        from .semak import gambar, ukur
-        R, X = ukur(t)
-        print('\n'.join(R))
-        print('\n'.join('! ' + x for x in X) or 'Tiada masalah yang boleh diukur')
-        print(gambar(t, f'{o.out}/{t.nama}-semak.png'))
+        periksa(t, o.out)
     else:
         from .eksport import eksport
         for x in t.amaran:

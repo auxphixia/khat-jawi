@@ -6,8 +6,7 @@ import numpy as np
 from PIL import Image, ImageDraw as ID, ImageFilter as IF
 from scipy.ndimage import distance_transform_edt, gaussian_filter as G2, map_coordinates
 
-from .pena import geoms, pathd, shape
-from .susun import PEN, goresan
+from .pena import geoms, pathd
 
 VERSI = {'hitam': 'hitam-lutsinar', 'emas': 'emas-lutsinar', 'gelap': 'emas-gelap', 'kertas': 'kertas-lama'}
 DAKWAT = '#0d0b0a'
@@ -145,11 +144,8 @@ def kertas_lama(k):
         ya,yb,xa,xb=iy.min(),iy.max()+1,ix.min(),ix.max()+1
         a=np.zeros((yb-ya,xb-xa),np.float32);k=np.zeros_like(a);np.add.at(a,(iy-ya,ix-xa),vv);np.add.at(k,(iy-ya,ix-xa),1);p=np.where(k>0,a/np.maximum(k,1),np.nan)
         T=ton[ya:yb,xa:xb];ton[ya:yb,xa:xb]=np.where(np.isnan(p),T,np.where(np.isnan(T),p,np.minimum(T,p)-.05))
-    for item, (_, g) in zip(k.tajuk.item, k.tajuk.huruf):
-        l = goresan(item)
-        g0 = shape(l, PEN)
-        for q in l:
-            splat(q.mv(g.bounds[0] - g0.bounds[0], g.bounds[1] - g0.bounds[1]))
+    for q in k.tajuk.tarikan():
+        splat(q)
     m0=~np.isnan(ton);t0=np.where(m0,ton,0);sg=14   # soften inside the ink so no joint shows an edge
     ton=G2(t0,sg)/np.maximum(G2(m0.astype(np.float32),sg),.02);ton*=np.clip(G2(m0.astype(np.float32),sg)*3,0,1)
     kolam=.27+.075*noise(620)+.045*noise(210)      # the pool itself drifts slowly along the line

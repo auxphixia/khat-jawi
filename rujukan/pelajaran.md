@@ -15,6 +15,17 @@ Setiap satu datang daripada teguran sebenar semasa tajuk asas dibina.
 | Waw hujung nampak macam qaf | Mangkuk tertutup sebelah dua titik ta | Ekor pendek terbuka, `v: 2` | `huruf.wau` |
 | Lahad Datu salah eja | لحد داتو | **لاهد داتو**, pembetulan pemilik | `teks` |
 
+## Yang ditemui semasa menguji teks lain
+
+| Masalah | Cara baiki |
+|---|---|
+| Alif dan lam pada *ال* nampak satu batang | Jarak khas antara batang tegak, `TEGAK` |
+| Alif selepas kaf melanggar lengan kaf (كا) | Sambungan dipanjangkan sampai batang bebas |
+| Alif tegak lafaz Allah duduk di sebelah kanan lam | Baris selepas syaddah sentiasa duduk di atas syaddah itu |
+| Dua perkataan nampak bercantum selepas alif | `KATA` dibesarkan |
+| Titik jim tersepit bila huruf bertindan (ججج) | Titik diletak di dalam mangkuk |
+| Pengisi bertompok di sebelah kanan | Satu pengisi bagi setiap bahagian baris |
+
 ## Yang ditemui semasa menguji gubahan kedua
 
 *Tilawah Al-Quran Lahad Datu* (`tajuk/tilawah-alquran-lahad-datu.json`) digubah dengan `baharu`. Rangka pertama meletak

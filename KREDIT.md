@@ -13,6 +13,8 @@ semak perkara itu sebelum repo dibuka kepada umum atau dilesenkan.
 
 **Ukuran titik** datang daripada sumber dalam `rujukan/kaedah.md`.
 
+**Teks contoh** Al-Fatihah 1:1 dan Al-Ikhlas disalin dari islamicity.org/QuranPlus dan dibanding huruf demi huruf.
+
 **Huruf lukisan sendiri, susunan, tekstur kertas dan kod** dibuat dalam projek ini. Tiada fon dan tiada gambar khat orang lain
 dalam repo ini.
 

@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 
 from . import susun, tanda
+from .pena import mv, shape
+from .teks import Khat
 
 AKAR = Path(__file__).resolve().parent.parent
 ASAS = AKAR / 'tajuk' / 'majlis-tilawah-lahad-datu.json'
@@ -20,6 +22,25 @@ class Tajuk:
     @property
     def bentuk(self):
         return [g for _, g in self.huruf] + [g for _, _, g in self.tanda]
+
+    def tuan(self, i):
+        """kumpulan huruf yang memiliki tanda ke-i"""
+        return self.data['tanda'][i]['h']
+
+    def tarikan(self):
+        """semua goresan pada tempatnya, untuk warna dakwat"""
+        r = []
+        for item, (_, g) in zip(self.item, self.huruf):
+            l = susun.goresan(item)
+            g0 = shape(l, susun.PEN)
+            r += mv(l, g.bounds[0] - g0.bounds[0], g.bounds[1] - g0.bounds[1])
+        return r
+
+
+def buka(fail):
+    """fail yang ada 'huruf' = tajuk susunan tangan; yang ada 'teks' sahaja = susunan automatik"""
+    d = json.loads(Path(fail).read_text(encoding='utf-8'))
+    return Tajuk(fail) if 'huruf' in d else Khat({'nama': Path(fail).stem, **{k: v for k, v in d.items() if v != ''}})
 
 
 def rangka(nama_kumpulan, nama):
@@ -57,5 +78,5 @@ def rangka(nama_kumpulan, nama):
 def tulis(d, fail):
     """JSON satu item sebaris supaya senang disunting"""
     b = lambda L: '[\n' + ',\n'.join('    ' + json.dumps(x, ensure_ascii=False) for x in L) + '\n  ]'
-    isi = [f'  {json.dumps(k)}: ' + (b(v) if k in ('huruf', 'tanda') and v else json.dumps(v, ensure_ascii=False)) for k, v in d.items()]
+    isi = [f'  {json.dumps(k)}: ' + (b(v) if k in ('huruf', 'tanda', 'laras') and v else json.dumps(v, ensure_ascii=False)) for k, v in d.items()]
     Path(fail).write_text('{\n' + ',\n'.join(isi) + '\n}\n', encoding='utf-8')
