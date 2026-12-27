@@ -176,15 +176,16 @@ kepala_ain = lambda: g((-1, 0), (-8, -6), (-14, -13), (-8, -16), (-4, -10), (-14
 
 
 def ain_m():
-    return b(garis(2, -28), kepala_ain(), keluar=-28, tx=-9)
+    return b(garis(2, -28), *tudung(), keluar=-28, tx=-11)
 
 
 def ain_h():
-    return b(garis(2, -10), kepala_ain(), mangkuk_ain(-4, 14), dasar=5, tx=-9)
+    return b(garis(2, -10), *tudung(), mangkuk_ain(-4, 14), dasar=5, tx=-11)
 
 
 KEPALA = ((-6, -15, .7), (-13, -16), (-14, -24), (-7, -29), (-1, -23))
-mata = lambda x=0, y=0: g((-4, -2, .8), (-4, -11), (-11, -17), (-17, -11), (-15, -2), (-8, 0, .8), x=x, y=y)
+mata = lambda x=0, y=0: g((-5, -2, .8), (-2, -14, .9), (-11, -24, .9), (-20, -15, .9), (-17, -3, .9), (-8, 0, .8), x=x, y=y)       # fa, qaf: terbuka
+tudung = lambda x=0, y=0: [g((-21, -15, .9), (-4, -17, .95), x=x, y=y), g((-13, -14), (-11, -2), x=x, y=y), g((-9, -14), (-7, -2), x=x, y=y)]      # ain: penuh dan rata di atas
 
 
 def fa_a():
@@ -282,7 +283,8 @@ def he_a():
 
 
 def he_m():
-    return b(garis(2, -34), g((-7, -11, .3), (-8, 0), (-12, 12), (-21, 19), (-31, 21, .3)), keluar=-34, tx=-12)
+    # cangkuk turun sahaja, tiada gigi di atas garis; mim tengah pula bulat
+    return b(garis(2, -38), g((-9, 2), (-12, 13, .95), (-19, 26, .75), (-30, 36, .15)), keluar=-38, tx=-12)
 
 
 def he_h():

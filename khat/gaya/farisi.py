@@ -4,7 +4,10 @@ hujung tajam. Huruf terakhir duduk pada garis; huruf sebelumnya tergantung di at
 Bentuk dipelajari dari panel Yesârîzâde Mustafa İzzet (m. 1849) dan helaian mufradat abad ke-19 di Library of Congress (KREDIT.md).
 Nod dalam perseratus kecil: mata pena = 21, sambungan kanan di (0, 0). keluar membawa turunnya sekali.
 """
+import numpy as np
+
 from ..bentuk import Bentuk
+from ..pena import St
 from .mata import GayaPena, Pena
 
 Z = 2.2
@@ -69,12 +72,12 @@ masuk_jim = lambda l: g((2, -.5, .95), (-13, 6, .55), (-33, 13 + l * .4, .5), (-
 
 
 def ha_a():
-    return b(kepala_jim(), g((0, -2, .5), (-16, 7, .45), (-32, 17, .65), (-46, 23)), keluar=(-46, 23), tx=-24)
+    return b(kepala_jim(), g((0, -2, .5), (-16, 7, .45), (-34, 18, .65), (-54, 25)), keluar=(-54, 25), tx=-24)
 
 
 def ha_m(lebih=0):
     l = lebih / Z
-    return b(masuk_jim(l), kepala_jim(-3, 38 + l), g((-3, 36, .5), (-19, 45, .45), (-35, 55, .65), (-49, 61), y=l), keluar=(-49, 61 + l), tx=-18)
+    return b(masuk_jim(l), kepala_jim(-3, 38 + l), g((-3, 36, .5), (-19, 45, .45), (-37, 56, .65), (-57, 63), y=l), keluar=(-57, 63 + l), tx=-18)
 
 
 def ha_h(lebih=0):
@@ -91,7 +94,7 @@ def dal_t():
 
 
 def dal_h():
-    return b(g((2, -.5, .95), (-8, 3, .9), (-15, 4, .8)), g((-2, -38, .2), (-10, -22, .6), (-14, -4, .9), (-21, 8, .9), (-37, 17, .75), (-58, 24, .15)), dasar=14, tx=-10)
+    return b(g((2, -.5, .95), (-10, 5, .9), (-20, 7, .8)), g((-12, -27, .2), (-17, -14, .6), (-20, 1, .9), (-28, 12, .9), (-45, 21, .75), (-66, 27, .15)), dasar=17, tx=-16)
 
 
 def ra_t():
@@ -175,15 +178,16 @@ def ain_a():
 
 
 def ain_m():
-    return b(g((2, -.5, .95), (-9, -4, .85), (-21, -16, .8), (-11, -22, .9), (-4, -15, .7), (-17, 0, .85), (-36, 9)), keluar=(-36, 9), tx=-13)
+    return b(*tudung(), g((-6, -23, .85), (-15, -2, .85), (-36, 9)), keluar=(-36, 9), tx=-14)
 
 
 def ain_h():
-    return b(g((2, -.5, .95), (-9, -4, .85), (-21, -16, .8), (-11, -22, .9), (-4, -15, .7), (-14, -3, .7)), mangkuk_ain(8, 12), dasar=22, tx=-13)
+    return b(*tudung(), g((-6, -23, .85), (-14, -3, .7)), mangkuk_ain(8, 12), dasar=22, tx=-14)
 
 
 KEPALA = ((-6, -13, .85), (-16, -13, .9), (-18, -25, .9), (-8, -33, .9), (0, -23, .9))
-mata = lambda x=0, y=0: g((-6, -2, .8), (-7, -14, .9), (-17, -18, .9), (-23, -8, .9), (-15, 2, .8), x=x, y=y)
+mata = lambda x=0, y=0: g((-7, -1, .7), (-4, -17, .8), (-15, -29, .8), (-27, -18, .8), (-23, 0, .7), (-14, 4, .6), x=x, y=y)      # fa, qaf: terbuka
+tudung = lambda: [g((2, -.5, .95), (-9, -4, .85), (-17, -13, .8)), g((-29, -23, .45), (-17, -23, .95), (-3, -26, .85))]         # ain: penuh dan rata di atas
 
 
 def fa_a():
@@ -310,6 +314,12 @@ def hamza_t():
     return b(g((-6, -38, .25), (-16, -44, .7), (-25, -34, .75), (-17, -25, .7), (0, -30, .3)), g((-14, -26, .5), (-24, -14, .7), (-42, -6, .2)), tx=-14)
 
 
+def _turunkan(q, k):
+    """condongkan garis sambung ke bawah kiri: y bertambah mengikut jarak dari sambungan kanan"""
+    st = [St(np.c_[a.c[:, 0], a.c[:, 1] - k * a.c[:, 0]], a.h) for a in q.g]
+    return Bentuk(st, (q.keluar[0], q.keluar[1] - k * q.keluar[0]), q.dasar, q.tx, q.dalam)
+
+
 class Farisi(GayaPena):
     pena = P
     EKOR = {'ra': 90, 'wau': 75, 'mim': 40, 'dal': 45, 'nun': 40, 'sin': 40, 'sad': 40, 'qaf': 40, 'ya': 40, 'lam': 40, 'ba': 30, 'fa': 30, 'kaf': 30, 'kehe': 30, 'ha': 40}
@@ -323,7 +333,13 @@ class Farisi(GayaPena):
     RUANG_TITIK = (1.42, .16)
     TINGGI_ANGKA, TANDA_BESAR = .6, .85
 
+    TURUN = .17         # setiap huruf yang bersambung ke kiri diturunkan sebanyak ini lagi; batang tetap tegak
+
     def rangka(s):
+        turun = lambda f: f and (lambda *a: _turunkan(f(*a), s.TURUN))
+        return {r: (a, turun(c), turun(d), e) for r, (a, c, d, e) in s._huruf().items()}
+
+    def _huruf(s):
         return {
             'alif': (alif_t, None, None, alif_h), 'ba': (ba_t, gigi_a, gigi_m, ba_h), 'nun': (nun_t, gigi_a, gigi_m, nun_h),
             'ya': (ya_t, gigi_a, gigi_m, ya_h), 'jim': (ha_t, ha_a, ha_m, ha_h), 'dal': (dal_t, None, None, dal_h),

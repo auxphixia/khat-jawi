@@ -60,7 +60,7 @@ Tinggi alif dikira dalam titik pena jenis itu sendiri. "Diukur" bermakna diukur 
 | Riq'ah | tebal dan pendek | sedikit menurun ke kiri | dua titik jadi sengkang, tiga titik jadi topi, gigi sin hampir hilang |
 | Farisi | batang nipis, mangkuk tebal | setiap kata menurun ke kiri | tekanan pena berubah kuat, mim tengah penuh |
 | Diwani | batang berbentuk S | menurun ke kiri, sambungan melendut | cangkuk kecil di kepala batang, ekor panjang |
-| Diwani Jali | sama dengan Diwani | sama dengan Diwani | ruang diisi tanda ihmal dan titik halus sampai jadi jalur |
+| Diwani Jali | sama dengan Diwani | sama dengan Diwani | ruang diisi tanda kecil dan titik halus sampai jadi jalur |
 | Muhaqqaq | 60 darjah, diukur 9 titik; satu titik lebih panjang daripada Thuluth [5] | rata | batang lurus, mangkuk cetek naik cepat di hujung, ekor ra dan waw rata dan tirus, lam-alif bergelung |
 | Raihani | 58 darjah, 8 hingga 10 titik, pena lebih halus | rata | kerangka Muhaqqaq; "Raihani ialah Muhaqqaq yang kecil" [8]; ekor mursal lebih panjang |
 | Kufi | bukan mata pena serong: garis sama tebal, alif 6.5 tebal garis | lurus dan tebal | kepala batang serong, fa dan waw cakera, kaf dan dal dua garis selari, alif tunggal berekor ke kanan |
@@ -75,6 +75,13 @@ Minta khattat semak perkara ini dahulu, kerana ia pertimbangan sendiri:
   ekor mursal yang panjang dan rata [9].
 - Kufi: titik huruf bulat dan baris biasa ditambah; mata huruf dibesarkan; hujung kaki nun, sin, qaf dan lam dinaikkan sedikit; mim hujung,
   ain tengah, sad dan ta (ط) lukisan sendiri.
+- Kufi, supaya tidak tersalah baca: ha awal dan tengah berkubah tinggi dengan mata terbelah (bukan cakera seperti mim), lam-alif
+  bersambung bersilang, ya tunggal berkaki ke kiri, dan nun tunggal bertitik dalam mangkuk.
+- Ain tengah dan hujung dalam Riq'ah, Farisi dan Diwani: kepala rata yang penuh, sedangkan fa dan qaf bermata terbuka dan bulat.
+- Diwani: ra bersambung jatuh terus serong tanpa bucu, dal bersambung ada tegak pendek. Farisi: dal bersambung ada tegak pendek dan
+  ekor panjang.
+- Farisi: huruf awal dan tengah direndahkan sedikit demi sedikit supaya kata menurun ke kiri; cerunnya anggaran dari helaian Yesârîzâde.
+- Diwani Jali: hiasan hanya tanda v, tirnak, cangkuk dan ra kecil. Tanda sin, ha dan kaf kecil tidak dipakai kerana mudah disangka baris.
 - Diwani Jali: letak hiasan dibuat mesin. Khattat biasanya memilih setiap satu dan membentuk jalur itu seperti perahu.
 
 ## Sumber

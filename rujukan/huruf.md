@@ -51,7 +51,7 @@ Jenis yang ditulis dengan pena rata (Nasakh, Riq'ah, Farisi, Diwani, Muhaqqaq, R
 Kufi memakai `pita(tepi_atas, tepi_bawah)` dan `isi(..., pusat, r)` dalam `khat/gaya/kufi.py`, kerana garisnya tidak datang dari mata pena serong.
 
 Jenis baharu: salin fail jenis yang paling hampir, lukis setiap huruf dari contoh lama, daftar dalam `DAFTAR`, kemudian
-`python3 ujian/uji.py <jenis>`. Jangan condongkan atau kecilkan huruf jenis lain; hasilnya tetap nampak jenis asal.
+`python3 ujian/uji.py <jenis>` dan `python3 -m khat keliru --gaya <jenis>`. Jangan condongkan atau kecilkan huruf jenis lain; hasilnya tetap nampak jenis asal.
 
 ## Cara susunan berjalan (`khat/teks.py`)
 

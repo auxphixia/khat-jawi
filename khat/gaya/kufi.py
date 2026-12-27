@@ -115,7 +115,8 @@ kaki = lambda x, y, p=128: pita([(x + BATANG, y - 2 * H), (x - p * .5, y - 2 * H
 
 
 def nun_t():
-    return b(pita([(-40, -152), (-8, -142), (14, -108), (19, -60), '/', (19, 122)], [(-74, -116), (-46, -108), (-26, -84), (-19, -50), '/', (-19, 122)]), kaki(0, 122), tx=-30)
+    # dalam mushaf lama kepalanya melengkung ke kiri; dengan titik di atas ia terbaca zai, jadi di sini giginya tegak dan titiknya di dalam
+    return b(gigi(0, -136, 38), St([(-19, -20), (-19, 122)], [(-19, 0), (-19, 0)]), kaki(-19, 122), tx=-86)
 
 
 def nun_h(): return b(garis(2, -24), gigi(-8, -112, 38), St([(-27, -20), (-27, 122)], [(-19, 0), (-19, 0)]), kaki(-27, 122), tx=-94)
@@ -126,7 +127,13 @@ balik = lambda x=0, hujung=44: pita([(x, -H), (x - 56, -H), (x - 106, -6), (x - 
 
 
 def ya_t():
-    return b(pita([(-62, -128), (-22, -118), (4, -84), (4, -40), (-16, -8), (-40, 0)], [(-78, -90), (-48, -84), (-36, -68), (-38, -50), (-46, -34), (-52, -22)]), balik(-30), tx=-60)
+    """kepala terbuka ke kanan dan kaki lari ke kiri (seperti ya hujung على dalam helaian contoh), supaya tidak dibaca ha atau ain"""
+    q = [(2, -146), (-34, -140), (-66, -116), (-72, -78), (-44, -50), (-10, -26), (2, 10), (-20, 46), (-66, 58), (-112, 52), (-150, 26)]
+    w = np.interp(np.linspace(0, 1, 160), (0, .16, .3, .45, .62, .8, .93, 1), (12, 17, 20, 21, 22, 22, 15, 3))
+    k = rata(tepi(*q), 160)
+    d = np.gradient(k, axis=0)
+    d = d[:, ::-1] * [1, -1] / np.hypot(*d.T)[:, None]
+    return b(St(k, d * w[:, None]), tx=-70)
 
 
 def ya_h(): return b(balik(2), tx=-62)
@@ -246,8 +253,19 @@ def mim_h(): return b(garis(2, -44), cakera(-80, -2, 56, 20), ekor_mim(-116), tx
 layar = lambda x, r=20: isi((x, -166), (x - 16, -128), (x - 52, -108), (x - 92, -80), (x - 118, -38), (x - 110, 4), (x - 76, 22), '/', (x, 22), '/', (x, -166), pusat=(x - 54, -40), r=r)
 
 
-def he_a(): return b(layar(0), garis(-60, -176), keluar=-176, tx=-50)
-def he_m(): return b(garis(2, -30), layar(-20), garis(-80, -196), keluar=-196, tx=-70)
+def belah(x):
+    """ha di awal dan tengah: kubah tinggi berucu di kanan, matanya dibelah garis serong supaya tidak terbaca mim"""
+    luar = np.array([(0, -214), (-12, -168), (-60, -146), (-110, -110), (-140, -52), (-128, 6), (-84, H), (0, H), (0, -214)], float)
+    p, k = (-64, -56), .56
+    dalam = (luar - p) * k + p
+    dalam[0] = dalam[-1] = (-30, -112)
+    jalan = lambda q: [*map(tuple, q[:7]), '/', tuple(q[7]), '/', tuple(q[8])]
+    a, c = tepi(*jalan(luar)) + [x, 0], tepi(*jalan(dalam)) + [x, 0]
+    return [St((a + c) / 2, (c - a) / 2), pita([(x - 26, -118), (x - 84, -6)], [(x - 48, -122), (x - 106, -10)])]
+
+
+def he_a(): return b(belah(0), garis(-60, -196), keluar=-196, tx=-60)
+def he_m(): return b(garis(2, -30), belah(-20), garis(-80, -216), keluar=-216, tx=-80)
 def he_h(): return b(garis(2, -30), layar(-20), tx=-70)
 def he_t(): return b(layar(0), tx=-50)
 
@@ -259,7 +277,7 @@ def la_t():
              garis(0, -160), tx=-80)
 
 
-def la_h(): return b(garis(2, -130), batang(-38), batang(-142, bawah=H + 6), tx=-90)
+def la_h(): return b(garis(2, -30), [q.mv(-16, 0) for q in la_t().g], tx=-96)      # dua lengan yang bersilang, bukan dua batang tegak
 
 
 def hamza_t(): return b(*[q.sc(.62) for q in (sabit(), garis(6, -150, kiri=20))], tx=-46)

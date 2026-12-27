@@ -18,6 +18,7 @@ dijiplak, tiada data gambar dalam repo, dan tiada karya khattat yang masih hidup
 |---|---|---|
 | Nasakh | Buku latihan Mehmed Şefik, 1269H (1852-53), Beinecke Library, Yale, Arabic MSS 347 | karya lama; gambar Yale Library |
 | Riq'ah | Lembaran latihan Mehmed İzzet (1841-1904), Commons `Izzet 26.png`, `Izzet 27.png` | milik awam |
+| Riq'ah, ha dan fa di tengah | Tajuk akhbar Al-Ishtirakiya, Mesir, 1951 | hak belum disemak; dilihat untuk cara huruf itu ditulis sahaja, tiada apa-apa darinya dalam repo |
 | Farisi | Latihan huruf nasta'liq abad ke-19, Library of Congress (WDL 6830); helaian abad ke-18, Library of Congress, ascs.086; helaian Yesârîzâde Mustafa İzzet, Commons | milik awam; yang akhir CC0 |
 | Diwani | Mehmed İzzet, Commons `Izzet 44.png`; İzzet al-Karkuki, Commons `Diwani Izzet al Karkuki.jpg` | milik awam |
 | Diwani Jali | Mehmed İzzet, Commons `Izzet 51.png`; Mulla Ali, Istanbul 1826, Commons `Diwani Gali 1826.jpg` | milik awam |

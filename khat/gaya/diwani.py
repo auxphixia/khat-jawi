@@ -99,7 +99,7 @@ def dal_t():
 
 
 def dal_h():
-    return b(g((2, -.6, .92), (-7, 3), (-15, 0, .85), (-21, -16, .7), (-20, -42, .22)), g((-15, -1, .85), (-27, 12, .92), (-48, 19, .82), (-76, 22, .1)), dasar=15, tx=-17)
+    return b(g((2, -.6, .92), (-7, 3), (-15, 0, .85), (-22, -13, .8), (-27, -34, .22)), g((-15, -1, .85), (-26, 11, .92), (-44, 17, .85), (-68, 18, .1)), dasar=14, tx=-17)
 
 
 def ra_t():
@@ -107,7 +107,8 @@ def ra_t():
 
 
 def ra_h():
-    return b(naik(), g((-11, -15, .28), (-15, -1, .85), (-22, 19, .85), (-35, 34), (-55, 41, .9), (-87, 44, .1)), dasar=28, tx=-30)
+    # tiada pucuk: terus jatuh serong dari garis sambung, kaki pendek di bawah; dal pula tegak dan duduk di atas garis
+    return b(g((2, -.6, .92), (-9, 1, .92), (-18, 11, .8), (-29, 31, .62), (-42, 50, .62), (-56, 60, .75), (-80, 61, .1)), dasar=40, tx=-26)
 
 
 kecil = lambda x, y: g((x, y, .28), (x - 2, y + 11, .85), (x - 9, y + 16), (x - 16, y + 12, .75), (x - 20, y + 3, .28))
@@ -181,15 +182,16 @@ def ain_a():
 
 
 def ain_m():
-    return b(g((2, -.6, .92), (-8, -1, .85), (-20, -10, .9), (-26, -21, .9), (-14, -28, .9), (-6, -19, .8), (-17, -2, .9), (-40, 8, .92)), keluar=(-40, 8), tx=-16)
+    return b(*tudung(), g((-6, -21, .9), (-15, -3, .92), (-40, 8, .92)), keluar=(-40, 8), tx=-16)
 
 
 def ain_h():
-    return b(g((2, -.6, .92), (-8, -1, .85), (-20, -10, .9), (-26, -21, .9), (-14, -28, .9), (-6, -19, .8), (-15, -5, .8)), mangkuk_ain(9, 15), dasar=26, tx=-16)
+    return b(*tudung(), g((-6, -21, .9), (-14, -4, .85)), mangkuk_ain(9, 15), dasar=26, tx=-16)
 
 
 KEPALA = ((-10, -43, .85), (-22, -45, .9), (-27, -58, .9), (-16, -71, .9), (-4, -61), (0, -42))
-MATA = ((2, -.6, .92), (-15, 2, .9), (-27, -7, .9), (-25, -23, .9), (-13, -27, .9), (-6, -13, .92))
+MATA = ((2, -.6, .92), (-15, 3, .85), (-30, -8, .8), (-28, -27, .8), (-14, -32, .8), (-5, -15, .88))         # fa, qaf, wau: terbuka
+tudung = lambda: [g((2, -.6, .92), (-8, -1, .85), (-20, -12, .85)), g((-30, -18, .4), (-18, -20, .95), (-4, -23, .85))]     # ain: penuh dan rata di atas
 
 
 def fa_a():
@@ -345,24 +347,29 @@ class Diwani(GayaPena):
         jauh = distance_transform_edt(k.topeng(ss=2) < .05) / z
         acak, hasil = np.random.default_rng(11), []
         # tanda ihmal sahaja (v, cangkuk, sin, ha, ra kecil): bukan bentuk baris, supaya bacaan tidak keliru
-        r = lambda jenis, k: s.rupa(jenis, k=k, tekan=.72)
-        besar = [r('v', 1.), r('tirnak', 1.1), r('v', 1.), r('ha', 1.3), r('tirnak', 1.1), r('v', 1.), r('sin', .75)]
-        sedang = [r('v', .66), r('tirnak', .75), r('ra', .7), r('v', .66)]
-        for jari, bentuk, ruang in ((40, besar, 10), (27, sedang, 9), (5.5, None, 9)):
+        # lebih halus dan lebih nipis daripada baris biasa, supaya huruf kekal paling gelap
+        r = lambda jenis, k, p=0: af.rotate(s.rupa(jenis, k=k, tekan=.5), p)
+        # hanya v, cangkuk dan ra kecil: sin, ha dan kaf kecil boleh disalah baca sebagai fathah, sukun dan hamzah
+        besar = [('v', r('v', .85)), ('tirnak', r('tirnak', .9)), ('ra', r('ra', .85)), ('v', r('v', .7, 16)), ('ra', r('ra', .75, -20)), ('tirnak', r('tirnak', .75, -14)), ('cangkuk', r('tirnakb', .8)), ('cangkuk', r('tirnakb', .7, 14))]
+        sedang = [('v', r('v', .5)), ('tirnak', r('tirnak', .55)), ('ra', r('ra', .55)), ('cangkuk', r('tirnakb', .5))]
+        titik = [('titik', Point(0, 0).buffer(4.4, 5))]
+        letak = []
+        for jari, bentuk, ruang in ((33, besar, 17), (21, sedang, 13), (4.4, titik, 12)):
             calon = np.argwhere(jauh > jari + ruang)
             acak.shuffle(calon)
             m = int((2 * jari + ruang) * z) + 2         # hanya kawasan sekeliling hiasan baharu yang berubah
-            for n, (j, i) in enumerate(calon):
+            for j, i in calon:
                 if jauh[j, i] <= jari + ruang:
                     continue
                 x, y = x0 + i / z, y0 + j / z
-                if bentuk is None:
-                    q = Point(x, y).buffer(jari, 6)
-                    nama = 'titikhalus'
-                else:
-                    q = af.translate(bentuk[int(acak.integers(len(bentuk)))], x, y)
-                    nama = 'halus'
-                hasil.append((None, nama, q, None))
+                if bentuk is titik:
+                    jenis, q = titik[0]
+                else:           # jangan ulang tanda yang sama bersebelahan
+                    dekat = {t for t, u, v in letak if (u - x) ** 2 + (v - y) ** 2 < 150 ** 2}
+                    pilih = [b for b in bentuk if b[0] not in dekat] or bentuk
+                    jenis, q = pilih[int(acak.integers(len(pilih)))]
+                    letak.append((jenis, x, y))
+                hasil.append((None, 'titikhalus' if bentuk is titik else 'halus', af.translate(q, x, y), None))
                 a, c = max(0, j - m), max(0, i - m)
                 kawasan = jauh[a:j + m + 1, c:i + m + 1]
                 yy, xx = np.ogrid[a:a + kawasan.shape[0], c:c + kawasan.shape[1]]

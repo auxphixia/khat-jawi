@@ -1,4 +1,4 @@
-"""python3 -m khat tulis | semak | bina | carta | senarai | baharu   (tambah -h untuk pilihan)"""
+"""python3 -m khat tulis | semak | bina | carta | banding | keliru | senarai | baharu   (tambah -h untuk pilihan)"""
 import argparse
 import sys
 from pathlib import Path
@@ -34,6 +34,9 @@ def main():
     a.add_argument('teks', nargs='+', help='satu atau lebih teks')
     a.add_argument('-o', '--out', default='hasil/banding.png')
     a.add_argument('-g', '--gaya', nargs='+', type=nama_gaya, default=list(DAFTAR), help='jenis yang dibandingkan (asal semua)')
+    a = s.add_parser('keliru', help='pasangan huruf yang mudah disalah baca, untuk dinilai dengan mata')
+    a.add_argument('-o', '--out', default='hasil/keliru.png')
+    a.add_argument('-g', '--gaya', default='thuluth', type=nama_gaya, help='jenis khat: ' + ', '.join(DAFTAR))
     a = s.add_parser('senarai', help='kumpulan huruf dan tanda untuk tajuk susunan tangan')
     a.add_argument('--gambar', help='tulis juga helaian contoh PNG ke fail ini')
     a = s.add_parser('baharu', help='rangka tajuk susunan tangan daripada kumpulan huruf yang ada')
@@ -65,6 +68,10 @@ def main():
     if o.arahan == 'banding':
         from .carta import banding
         print(banding(o.teks, o.out, o.gaya))
+        return
+    if o.arahan == 'keliru':
+        from .carta import keliru
+        print(keliru(o.out, o.gaya))
         return
     from .tajuk import buka, rangka, tulis
     if o.arahan == 'tulis':

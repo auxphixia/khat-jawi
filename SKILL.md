@@ -11,6 +11,10 @@ Carta penuh: `contoh/carta-huruf.png` (Thuluth) dan `contoh/carta-<jenis>.png`.
 
 ## Pilih jenis khat
 
+**Untuk ayat Al-Quran:** guna `nasakh`, `thuluth`, `muhaqqaq` atau `raihani` sahaja. Jangan guna `diwani`, `diwani-jali`, `riqah`,
+`farisi` atau `kufi` untuk ayat: huruf dan titiknya diringkaskan, atau hiasannya mengganggu baris, jadi mudah tersalah baca. Kalau
+pengguna tetap minta, beritahu sebabnya dahulu. Dalam jenis apa pun, khattat perlu semak sebelum ayat dicetak.
+
 Satu pilihan, `--gaya`, menukar bentuk huruf, pena, garis dasar, jarak dan tandanya sekali. Asalnya Thuluth. Lihat semuanya
 bersebelahan dalam `contoh/banding-semua-jenis.png`.
 
@@ -21,7 +25,7 @@ bersebelahan dalam `contoh/banding-semua-jenis.png`.
 | `riqah` | pendek dan tebal, dua titik jadi sengkang | tulisan santai, label |
 | `farisi` | kata menurun ke kiri, batang nipis, mangkuk tebal | puisi, nama, kad |
 | `diwani` | serba melengkung, batang berbentuk S | jemputan, sijil |
-| `diwani-jali` | huruf Diwani, ruangnya penuh hiasan halus | hiasan; bukan untuk dibaca cepat |
+| `diwani-jali` | huruf Diwani, ruangnya penuh hiasan halus | hiasan; bukan untuk ayat atau teks yang perlu dibaca cepat |
 | `muhaqqaq` | batang tinggi lurus, mangkuk lebar dan cetek | tajuk yang tenang, ayat |
 | `raihani` | adik Muhaqqaq: pena halus, ekor panjang rata | ayat, teks sederhana |
 | `kufi` | garis dasar tebal dan lurus, kepala bulat | logo, tajuk moden, hiasan |
@@ -104,6 +108,15 @@ Untuk satu tajuk penting yang padat dan berhias, seperti `tajuk/majlis-tilawah-l
 yang sudah digubah khusus, setiap satu diletak dengan tangan. Cara itu lebih kaya tetapi hurufnya terhad. Formatnya dalam
 `rujukan/susunan-tangan.md`.
 
+## Semak huruf yang mudah keliru
+
+```bash
+python3 -m khat keliru --gaya kufi -o hasil/keliru.png        # ra/dal, ha/mim, fa/mim, ain/fa, lam-alif/dua lam dan lain-lain, sebelah menyebelah
+```
+
+Buat ini setiap kali bentuk huruf diubah atau jenis baharu ditambah, dan tengok sendiri gambarnya. Ujian automatik hanya tahu bentuk
+itu sah dan titiknya ada; ia tidak tahu ra sudah kelihatan seperti dal. Kalau satu pasangan nampak sama, lukis semula hurufnya.
+
 ## Apa yang kuat dan apa yang lemah
 
 - Kuat: perkataan dan ayat satu hingga tiga baris, dengan atau tanpa baris, Jawi dan Arab.
@@ -114,7 +127,7 @@ yang sudah digubah khusus, setiap satu diletak dengan tangan. Cara itu lebih kay
   sama, dan huruf yang berulang nampak sama.
 - Kufi di sini Kufi awal mushaf, dengan titik dan baris biasa ditambah supaya boleh dibaca. Kufi berbunga dan Kufi petak belum ada.
   Khat Ijazah (Tawqi') dan Maghribi juga belum ada.
-- Diwani Jali: tanda kecil di celah huruf ialah hiasan, bukan baris bacaan. Jangan guna untuk ayat Al-Quran yang perlu dibaca tepat.
+- Diwani Jali: tanda kecil di celah huruf ialah hiasan, bukan baris bacaan, dan letaknya dibuat mesin.
 - Bentuk yang dilukis sendiri, bukan dari lembaran 1866, disenaraikan dalam `rujukan/kaedah.md`.
 - Tiada huruf Urdu, Parsi atau bahasa lain selain yang ada dalam carta. Tanda waqaf mushaf dibuang dengan amaran.
 

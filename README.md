@@ -4,6 +4,8 @@ Skill Claude untuk menulis teks Jawi atau Arab sebagai khat dalam sembilan jenis
 
 ![Teks yang sama dalam semua jenis khat](contoh/banding-semua-jenis.png)
 
+Untuk ayat Al-Quran guna Nasakh, Thuluth, Muhaqqaq atau Raihani sahaja, dan minta khattat semak sebelum cetak.
+
 ![Bismillah](contoh/bismillah-emas-gelap.png)
 
 > **Draf, bukan karya khattat.** Ejaan, baris dan bentuk huruf perlu disemak khattat atau guru Jawi sebelum cetakan rasmi.
@@ -20,6 +22,8 @@ python3 -m khat bina tajuk/selamat-datang.json -o hasil                # SVG dan
 python3 -m khat tulis "لاهد داتو" --gaya kufi -o tajuk/lahad-datu.json   # jenis khat lain
 python3 -m khat banding "لاهد داتو" -o hasil/banding.png                # semua jenis dalam satu gambar
 ```
+
+Semak huruf yang mudah keliru, sebelah menyebelah: `python3 -m khat keliru --gaya kufi -o hasil/keliru.png`.
 
 `--gaya` satu daripada `thuluth` (asal), `nasakh`, `riqah`, `farisi`, `diwani`, `diwani-jali`, `muhaqqaq`, `raihani`, `kufi`.
 `--baris 2` pecah kepada dua baris. `--hias 4` tambah empat pengisi kecil.

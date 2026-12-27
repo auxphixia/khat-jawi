@@ -127,3 +127,40 @@ def banding(teks, fail, gaya=None, lebar=2000):
     Path(fail).parent.mkdir(parents=True, exist_ok=True)
     o.save(fail)
     return fail
+
+
+KELIRU = [('الرحمن', 'الدحمن'), ('بر', 'بد'), ('سلامت', 'سللمت'), ('لا', 'لد'), ('لاهد', 'لامد'), ('نهر', 'نمر'), ('سهم', 'سمم'), ('سفر', 'سمر'), ('بعد', 'بفد'), ('بعد', 'بمد'), ('معا', 'متا'),
+          ('قول', 'وول'), ('سبت', 'نبتت'), ('نون', 'نوز'), ('من', 'مر'), ('له', 'لر'), ('عمه', 'عمر'), ('كل', 'دل'), ('مع', 'مح'), ('صبر', 'طبر'), ('نور', 'نول'), ('هدى', 'هاى'), ('الحمد', 'الحمر')]
+
+
+def keliru(fail, gaya, lebar=2000):
+    """pasangan yang mudah disalah baca, sebelah menyebelah; pasangan yang nampak sama perlu dilukis semula"""
+    z = ambil(gaya).BESAR * .3
+    with ProcessPoolExecutor() as p:
+        G = list(p.map(_teks, [(gaya, t) for q in KELIRU for t in q]))
+    P = []
+    for g in G:
+        k = Kanvas(g, 24, 24, 10)
+        k.z, k.W, k.H = z, int(k.vw * z), int(k.vh * z)
+        P.append(Image.fromarray((255 - k.topeng() * 240).astype(np.uint8)))
+    petak = []
+    for a, b in zip(P[::2], P[1::2]):       # yang pertama di kanan
+        o = Image.new('L', (a.width + b.width + 24, max(a.height, b.height)), 255)
+        o.paste(b, (0, o.height - b.height))
+        o.paste(a, (b.width + 24, o.height - a.height))
+        petak.append(o)
+    baris, x = [[]], 12
+    for o in petak:
+        if x + o.width > lebar and baris[-1]:
+            baris.append([])
+            x = 12
+        baris[-1].append((o, x))
+        x += o.width + 24
+    o, y = Image.new('L', (lebar, sum(max(q.height for q, _ in b) + 16 for b in baris) + 16), 215), 16
+    for b in baris:
+        for q, x in b:
+            o.paste(q, (x, y))
+        y += max(q.height for q, _ in b) + 16
+    Path(fail).parent.mkdir(parents=True, exist_ok=True)
+    o.save(fail)
+    return fail
