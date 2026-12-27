@@ -1,15 +1,26 @@
 # Kredit dan hak
 
-**Bentuk goresan Thuluth** dalam `data/strok.json` dipadankan dengan lembaran latihan thuluth Mehmed Şevki Efendi (1829-1887), 1866.
-Kaligrafi asalnya sudah lama; gambar lembaran yang dipakai semasa memadankannya ialah:
+Repo ini memakai dua lesen. Bahagian mana memakai lesen mana ada dalam jadual di `README.md`.
 
-> *Album of Alphabetical Exercises (Murakkabat) by Mehmed Shevki*, `Khalili Collection Islamic Art mss 0239.15.jpg`,
-> Khalili Collections / [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/), melalui Wikimedia Commons.
+## Bentuk Thuluth: CC BY-SA 3.0 IGO
 
-Perubahan: garis tepi goresan ditukar jadi data nombor, dipotong, disambung, ditebalkan dan dipanjangkan. Gambar itu sendiri
-**tidak** disertakan. Lesen itu minta kredit, pautan lesen, catatan perubahan, dan lesen yang sama untuk karya terbitan. Sama ada
-data goresan ini dikira terbitan gambar tersebut ialah soalan undang-undang yang belum dijawab di sini. Kekalkan kredit ini, dan
-semak perkara itu sebelum repo dibuka kepada umum atau dilesenkan.
+Goresan Thuluth dalam `data/strok.json` dipadankan dengan gambar ini:
+
+> *Album of Alphabetical Exercises (Murakkabat) by Mehmed Shevki*, MSS 239, 1283H (1866-67). Kaligrafi: Mehmed Şevki Efendi (1829-1887).
+> Gambar: **Khalili Collections / CC-BY-SA 3.0 IGO**, melalui Wikimedia Commons:
+> https://commons.wikimedia.org/wiki/File:Khalili_Collection_Islamic_Art_mss_0239.15.jpg
+> Lesen: https://creativecommons.org/licenses/by-sa/3.0/igo/
+
+Kaligrafi asalnya sudah lama; gambar lembarannya yang berlesen. Gambar itu sendiri **tidak** disertakan.
+
+**Perubahan oleh auxphixia, 2026:** garis tepi goresan ditukar jadi data nombor (garis tengah dan lebar pena); goresan dipotong, disambung,
+ditebalkan dan dipanjangkan; huruf yang tiada dalam lembaran dilukis sendiri supaya sepadan; huruf disusun jadi perkataan.
+
+Sama ada data goresan itu memang karya terbitan gambar tersebut ialah soalan undang-undang yang tidak dijawab di sini. Sebagai langkah
+berhati-hati, data itu dan apa yang dibuat daripadanya dikongsi dengan lesen yang sama seperti gambar asal. Khalili Collections tidak
+terlibat dalam projek ini dan tidak mengesahkannya.
+
+## Kod dan lapan jenis khat yang lain: MIT
 
 **Jenis khat yang lain** dilukis sendiri dengan titik demi titik dalam `khat/gaya/`, selepas melihat contoh lama di bawah. Tiada garis tepi yang
 dijiplak, tiada data gambar dalam repo, dan tiada karya khattat yang masih hidup dipakai.
@@ -34,4 +45,4 @@ Hak di atas ialah seperti yang tertulis pada halaman sumber semasa dibuka pada 2
 **Huruf lukisan sendiri, susunan, tekstur kertas dan kod** dibuat dalam projek ini. Tiada fon dan tiada gambar khat orang lain
 dalam repo ini.
 
-**Lesen repo ini:** belum dipilih. Pemilik yang menentukan.
+Teks penuh lesen: `LICENSE-MIT.txt` dan `LICENSE-CC-BY-SA-3.0-IGO.txt`. Catatan ini bukan nasihat undang-undang.

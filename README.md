@@ -76,4 +76,19 @@ Tajuk asas projek ini digubah kumpulan demi kumpulan, lebih padat dan berhias da
 | `rujukan/` | kaedah dan sumber, pelajaran, cara mengubah huruf |
 | `ujian/` | ujian ringkas |
 
-Kredit dan hak: [KREDIT.md](KREDIT.md). Lesen belum dipilih.
+## Lesen
+
+Hak cipta (c) 2026 auxphixia. Dua lesen dipakai:
+
+| Bahagian | Lesen |
+|---|---|
+| Kod, panduan, dan bentuk Nasakh, Riq'ah, Farisi, Diwani, Diwani Jali, Muhaqqaq, Raihani dan Kufi | [MIT](LICENSE-MIT.txt) |
+| Bentuk Thuluth: `data/strok.json`, bentuk dan ukuran huruf dalam `khat/huruf.py` dan `khat/bentuk.py`, tajuk dalam `tajuk/`, dan gambar Thuluth dalam `contoh/` (termasuk `banding-semua-jenis.png`) | [CC BY-SA 3.0 IGO](LICENSE-CC-BY-SA-3.0-IGO.txt) |
+
+Maksudnya bila kau guna skill ini:
+
+- **Selain Thuluth:** khat yang kau buat boleh dipakai sesuka hati, termasuk untuk jualan. Kalau kau kongsi semula kodnya, sertakan fail lesen MIT.
+- **Thuluth:** boleh juga dipakai dan dijual. Kalau hasilnya diedarkan, beri kredit, sebut perubahan yang dibuat, dan kongsi dengan lesen yang sama.
+  Kredit yang boleh disalin: "Khat Thuluth dibuat dengan khat-jawi (auxphixia), berdasarkan gambar Khalili Collections / CC BY-SA 3.0 IGO."
+
+Pembahagian ini langkah berhati-hati, bukan nasihat undang-undang. Sumber penuh: [KREDIT.md](KREDIT.md).

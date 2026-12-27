@@ -128,6 +128,8 @@ itu sah dan titiknya ada; ia tidak tahu ra sudah kelihatan seperti dal. Kalau sa
 - Kufi di sini Kufi awal mushaf, dengan titik dan baris biasa ditambah supaya boleh dibaca. Kufi berbunga dan Kufi petak belum ada.
   Khat Ijazah (Tawqi') dan Maghribi juga belum ada.
 - Diwani Jali: tanda kecil di celah huruf ialah hiasan, bukan baris bacaan, dan letaknya dibuat mesin.
+- Lesen: kod dan jenis lain MIT; bentuk Thuluth CC BY-SA 3.0 IGO. Kalau pengguna mahu mengedarkan khat Thuluth, beritahu tentang kredit
+  dan lesen yang sama, ikut bahagian Lesen dalam `README.md`.
 - Bentuk yang dilukis sendiri, bukan dari lembaran 1866, disenaraikan dalam `rujukan/kaedah.md`.
 - Tiada huruf Urdu, Parsi atau bahasa lain selain yang ada dalam carta. Tanda waqaf mushaf dibuang dengan amaran.
 
