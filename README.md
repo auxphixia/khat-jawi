@@ -1,4 +1,4 @@
-# khat-thuluth
+# khat-jawi
 
 Skill Claude untuk menulis teks Jawi atau Arab sebagai khat dalam sembilan jenis, goresan demi goresan, tanpa fon.
 
@@ -51,7 +51,7 @@ Tajuk asas projek ini digubah kumpulan demi kumpulan, lebih padat dan berhias da
 
 ## Guna dalam Claude
 
-- **Claude Code:** klon repo ini ke `~/.claude/skills/khat-thuluth`, kemudian minta khat seperti biasa.
+- **Claude Code:** klon repo ini ke `~/.claude/skills/khat-jawi`, kemudian minta khat seperti biasa.
 - **Aplikasi Claude:** simpan pakej `.skill` atau zip folder ini sebagai skill.
 
 ## Isi

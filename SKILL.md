@@ -1,5 +1,5 @@
 ---
-name: khat-thuluth
+name: khat-jawi
 description: Tulis sebarang teks Jawi atau Arab sebagai khat dalam sembilan jenis (Thuluth, Nasakh, Riq'ah, Farisi atau nasta'liq, Diwani, Diwani Jali, Muhaqqaq, Raihani, Kufi) sebagai SVG dan PNG emas, hitam lutsinar atau dakwat atas kertas lama, dilukis goresan demi goresan, bukan taip guna fon. Guna skill ini setiap kali pengguna minta khat, kaligrafi Jawi atau Arab, mana-mana jenis khat, banding jenis khat, nama, doa, zikir atau ayat dalam khat, tajuk Jawi untuk poster, sijil, backdrop, majlis atau masjid, atau minta khat sedia ada dibaiki sebab "tak nampak macam khat", huruf salah baca, titik salah tempat, hiasan terlalu banyak atau pena terlalu nipis. Use for thuluth, naskh, ruqah, nastaliq, diwani, muhaqqaq, rayhani and kufic calligraphy, Jawi or Arabic lettering and khat artwork.
 ---
 
