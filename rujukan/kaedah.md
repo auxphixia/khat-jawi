@@ -31,13 +31,16 @@ dakwat 23 hingga 24%. Tajuk asas repo ini: 7.4% dan 21.8%. Ini penanda aras rupa
 
 | Dari lembaran, dipotong dan disambung | Campuran: sebahagian lembaran, sebahagian sendiri | Lukisan sendiri sepenuhnya |
 |---|---|---|
-| ain dan ghain semua bentuk; jim tunggal; nun hujung; mangkuk sin, sad dan qaf; ekor ra | sin; waw; nun tunggal; ba, ta, tha tunggal dan hujung; ya; sad; ta (ط); lam; dal hujung; ra tunggal; alif hujung; lam-alif hujung; jim awal dan tengah; fa, qaf dan mim hujung; kaf tunggal dan hujung | gigi ba-nun-ya; kepala fa dan qaf awal, mata fa tengah; mim awal dan tengah; ha semua bentuk; dal, ha dan lam-alif tunggal; kaf awal dan tengah; ک ݢ hujung; hamzah; angka; tanda baca; semua baris |
+| ain dan ghain semua bentuk; jim tunggal; nun hujung; mangkuk sin, sad dan qaf; ekor ra | sin; waw; nun tunggal; ba, ta, tha tunggal dan hujung; ya; sad; ta (ط); lam; dal hujung; alif hujung; lam-alif hujung; jim awal dan tengah; fa, qaf dan mim hujung; kaf tunggal dan hujung | gigi ba-nun-ya; kepala fa dan qaf awal, mata fa tengah; mim awal dan tengah; ra tunggal; ha semua bentuk; dal, ha dan lam-alif tunggal; kaf awal dan tengah; ک ݢ hujung; hamzah; angka; tanda baca; semua baris |
 
 Lajur ketiga paling perlu disemak khattat. Ia mengikut bentuk thuluth yang biasa, tetapi tiada goresan sumber di belakangnya.
 
 ## Pertimbangan sendiri, minta khattat semak
 
-- Mim tengah digantung di bawah garis, ikut lembaran 1866. Ada juga mim tengah yang duduk atas garis dalam thuluth; ia belum ada.
+- Mim tengah duduk pada garis: puncak kecil di kiri atas dan titisan condong di bawah, seperti *عمر* dalam lembaran 1866, tetapi gelungnya
+  dinaikkan dan matanya dibuka supaya mudah dibaca. Dalam lembaran itu titisannya lebih dalam (dua titik) dan hampir penuh dakwat.
+- Ra tunggal: kepala tirus dan ekor lurus yang tajam, ikut lengkung ra dalam *كز* pada lembaran 1866. Lembaran itu tiada ra tunggal, jadi
+  kepalanya lukisan sendiri. Ra yang bersambung masih bercangkuk, ikut *فر*.
 - Kaf Jawi ک dan ݢ di hujung dilukis dengan lengan dan perahu, tanpa kaf kecil, supaya beza daripada ك.
 - Titik ڽ: di bawah pada awal dan tengah, di dalam mangkuk pada tunggal dan hujung. Ini ikut nota Unicode untuk huruf itu [6].
 - Tiga titik ڤ, ڠ dan چ: tiada sumber thuluth untuk huruf khas Jawi ini, jadi susunannya ikut titik tha dan syin.

@@ -24,6 +24,8 @@ Setiap satu datang daripada teguran sebenar semasa tajuk asas dibina.
 | Alif tegak lafaz Allah duduk di sebelah kanan lam | Baris selepas syaddah sentiasa duduk di atas syaddah itu |
 | Dua perkataan nampak bercantum selepas alif | `KATA` dibesarkan |
 | Titik jim tersepit bila huruf bertindan (ججج) | Titik diletak di dalam mangkuk |
+| Mim tengah tergantung macam kotak di bawah garis | Gelung condong yang duduk pada garis, `mim_m` |
+| Ra tunggal selepas waw nampak macam mim | Kepala tirus, ekor lurus tanpa cangkuk, `ra_t` |
 | Pengisi bertompok di sebelah kanan | Satu pengisi bagi setiap bahagian baris |
 
 ## Yang ditemui semasa menguji gubahan kedua

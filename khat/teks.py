@@ -251,7 +251,9 @@ def susun_baris(kata, regang, geser, no0=0):
                 akhir = semua[-1]
                 a, b = akhir[-1].h, G[0].h
                 L = min(q.poli.bounds[0] for q in akhir)
-                boleh = (EKOR.get(a.rangka, 10) if a else 0) + (KEPALA.get(b.rangka, 0) if b else 0)
+                boleh = (EKOR.get(a.rangka, 10) if a else 0) + (KEPALA.get(b.rangka, 0) if b and (b.selepas or b.rangka == 'jim') else 0)
+                if s and a and b and a.rangka == 'ra' and not a.sebelum and b.rangka in MENEGAK:
+                    gap += 20                       # kepala ra jangan melekat pada batang huruf seterusnya
                 if s == 0:
                     boleh = boleh * .55 - 24
                 if a and b and a.rangka in ('ra', 'wau', 'mim') and b.rangka in ('ra', 'wau', 'mim', 'jim', 'ain', 'hamza'):

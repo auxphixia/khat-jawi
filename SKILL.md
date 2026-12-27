@@ -82,8 +82,6 @@ yang sudah digubah khusus, setiap satu diletak dengan tangan. Cara itu lebih kay
 - Kuat: perkataan dan ayat satu hingga tiga baris, dengan atau tanpa baris, Jawi dan Arab.
 - Lemah: ini thuluth sebaris yang boleh dibaca. Tiada susunan bertindih (istif), tiada pilihan bentuk hiasan untuk huruf yang
   sama, dan huruf yang berulang nampak sama.
-- Mim tengah tergantung di bawah garis, seperti dalam lembaran 1866. Itu thuluth yang betul, tetapi pembaca Jawi moden mungkin
-  ambil masa membacanya. Sebut perkara ini kalau teksnya banyak mim.
 - Bentuk yang dilukis sendiri, bukan dari lembaran 1866, disenaraikan dalam `rujukan/kaedah.md`.
 - Tiada huruf Urdu, Parsi atau bahasa lain selain yang ada dalam carta. Tanda waqaf mushaf dibuang dengan amaran.
 
